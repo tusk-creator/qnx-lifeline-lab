@@ -1,0 +1,13 @@
+[dashboard] booting QEMU (log /home/hatch/workspace/emmi/entries/qnx/tests/dashboard-20261204-1113.log)...
+[dashboard] LIVE at http://127.0.0.1:8766/ (Ctrl-C to stop)
+[qemu] > cat /dev/lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > kill 282642
+[qemu] > lifeline_server &
+[qemu] > cat /dev/lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > shutdown
+[dashboard] stopped. Raw serial log: /home/hatch/workspace/emmi/entries/qnx/tests/dashboard-20261204-1113.log

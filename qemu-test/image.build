@@ -1,0 +1,30 @@
+# Minimal QNX SDP 8.0 boot image for QEMU x86_64 (multiboot, serial console).
+# Pattern: QNX blog "From The Board Up #2" (startup-x86 -D 8250,
+# procnto-smp-instr) + standard .script with devc-ser8250 on COM1.
+[virtual=x86_64,multiboot +compress] .bootstrap = {
+    startup-x86 -D 8250
+    PATH=/proc/boot procnto-smp-instr
+}
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so.6 /usr/lib/ldqnx-64.so.2
+    display_msg "Hello, QNX! (boot script)"
+    devc-ser8250 -e -b115200 &
+    waitfor /dev/ser1
+    reopen /dev/ser1
+    hello
+    display_msg "Hello, QNX! (serial console ready)"
+    [+session] PATH=/proc/boot:/bin:/usr/bin ksh
+}
+[type=link] /dev/console=/dev/ser1
+[type=link] /tmp=/dev/shmem
+[type=link] /usr/lib/ldqnx-64.so.2=/proc/boot/libc.so.6
+libc.so.6
+libm.so
+libgcc_s.so
+libpci.so
+libsecpol.so
+devc-ser8250
+waitfor
+ksh
+pidin
+hello=/home/hatch/workspace/emmi/entries/qnx/qemu-test/hello

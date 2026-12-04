@@ -1,0 +1,20 @@
+QNX_HOST=/home/hatch/qnx800/host/linux/x86_64
+QNX_TARGET=/home/hatch/qnx800/target/qnx
+MAKEFLAGS=-I/home/hatch/qnx800/target/qnx/usr/include
+Building disk
+Generating system partition . . .
+Generating data partition . . .
+Generating ifs . . .
+Building boot partition . . .
+Building disk . . .
+Target type: qemu
+Architecture: x86_64
+Security: no
+Repositories:
+    
+    /home/hatch/qnx800/target/qnx
+
+Options with non-default values:
+
+
+For full list of options, run "mkqnximage --options"

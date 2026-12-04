@@ -1,0 +1,44 @@
+QNX Lifeline Lab — demo video voiceover script (English, female voice)
+Session quoted: live capture 04 Dec 2026 (reconnect 1127 ms, detection
+502 ms, lost 0). Champion: verified fault-injection session 04 Dec 2026
+10:49 WIB, build 4ef5bc9, run 5, 210 ms, 5/5 runs passed.
+No claims about Rovo, networking, or sshd — none of those exist here.
+
+[1 TITLE]
+In a car, a medical device, or a robot, one dead process must never kill
+the whole system.
+
+[2 PROBLEM]
+QNX answers with the microkernel: processes are isolated, so a dead server
+can restart while its clients keep running. This is QNX Lifeline Lab — a
+live test of that isolation, running on real QNX 8.0.
+
+[3 BOOT]
+Everything you see runs on QNX 8.0 inside QEMU — no mocks, no simulation.
+The image boots in under twenty seconds. A resource manager server answers
+at slash dev slash lifeline, and a client sends it a heartbeat every five
+hundred milliseconds, using native QNX message passing.
+
+[4 DASHBOARD LIVE]
+The dashboard shows both processes live. The server is alive, the client
+is beating. Now watch what happens when I kill the server.
+
+[5 KILL]
+Kill server. The server panel turns red — dead. But the client stays green,
+and keeps beating. A watchdog restarts the server, and the client reconnects
+by itself. In this session, reconnect took one thousand one hundred
+twenty-seven milliseconds — the watchdog holds the red state visible for
+about a second, on purpose.
+
+[6 NUMBERS]
+In the verified fault-injection session — five runs, five passes — the
+fastest reconnect was two hundred ten milliseconds, in run five. Detection
+took about five hundred milliseconds in every run, and zero heartbeats
+were lost.
+
+[7 CLOSING]
+Two QNX-native primitives make this possible: a resource manager, and
+message passing — the same isolation that keeps a dead process from taking
+down a car or a medical device. Everything is reproducible: build it, run
+the five fault-injection tests, and read the full evidence in the README.
+QNX Lifeline Lab. The server died. The app didn't.

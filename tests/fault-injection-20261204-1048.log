@@ -1,0 +1,215 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+Hello, QNX!
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+Hello, QNX!
+LIFELINE_SERVER READY pid=282642 t_ms=31469
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+LIFELINE READY t_ms=31550
+LIFELINE BEAT seq=1 rtt_ms=0 t_ms=31550
+LIFELINE BEAT seq=2 rtt_ms=0 t_ms=32052
+
+To exit QEMU, type <ctrl>a x
+
+[?7hLIFELINE BEAT seq=3 rtt_ms=1 t_ms=32555
+Process count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+LIFELINE BEAT seq=4 rtt_ms=0 t_ms=33058
+LIFELINE BEAT seq=5 rtt_ms=0 t_ms=33561
+LIFELINE BEAT seq=6 rtt_ms=0 t_ms=34064
+LIFELINE BEAT seq=7 rtt_ms=0 t_ms=34565
+LIFELINE BEAT seq=8 rtt_ms=0 t_ms=35068
+LIFELINE BEAT seq=9 rtt_ms=0 t_ms=35569
+LIFELINE_SERVER BEAT seq=10 total=10 t_ms=36071
+LIFELINE BEAT seq=10 rtt_ms=0 t_ms=36071
+LIFELINE BEAT seq=11 rtt_ms=0 t_ms=36573
+pidin | grep lifeline
+
+  282642   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  282642   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+  282643   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+LIFELINE BEAT seq=12 rtt_ms=0 t_ms=37074
+# LIFELINE BEAT seq=13 rtt_ms=0 t_ms=37577
+cat /dev/lifeline
+
+beats=13 uptime=6s pid=282642
+LIFELINE BEAT seq=14 rtt_ms=22 t_ms=38107
+# LIFELINE BEAT seq=15 rtt_ms=0 t_ms=38589
+kill 282642
+
+# LIFELINE DEAD last_seq=15 t_ms=39091
+lifeline_server &
+
+[1] 360450
+# LIFELINE_SERVER READY pid=360450 t_ms=39309
+LIFELINE RECONNECTED seq=16 reconnect_ms=317 delayed=0 lost=0 t_ms=39408
+LIFELINE BEAT seq=16 rtt_ms=0 t_ms=39408
+LIFELINE BEAT seq=17 rtt_ms=0 t_ms=39990
+LIFELINE BEAT seq=18 rtt_ms=0 t_ms=40492
+LIFELINE BEAT seq=19 rtt_ms=0 t_ms=40995
+LIFELINE BEAT seq=20 rtt_ms=0 t_ms=41500
+cat /dev/lifeline
+
+LIFELINE BEAT seq=21 rtt_ms=0 t_ms=42001
+beats=6 uptime=2s pid=360450
+# LIFELINE BEAT seq=22 rtt_ms=0 t_ms=42517
+pidin | grep lifeline
+
+  282643   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  360450   1 proc/boot/lifeline_server     10r RECEIVE        2                           
+  360450   2 proc/boot/lifeline_server     10r RECEIVE        1                           
+# LIFELINE BEAT seq=23 rtt_ms=0 t_ms=43021
+LIFELINE BEAT seq=24 rtt_ms=0 t_ms=43523
+cat /dev/lifeline
+
+beats=9 uptime=4s pid=360450
+# LIFELINE_SERVER BEAT seq=25 total=10 t_ms=44025
+LIFELINE BEAT seq=25 rtt_ms=1 t_ms=44026
+LIFELINE BEAT seq=26 rtt_ms=0 t_ms=44528
+kill 360450
+
+# LIFELINE DEAD last_seq=26 t_ms=45030
+lifeline_server &
+
+[2] 401410
+[1] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=401410 t_ms=45236
+LIFELINE RECONNECTED seq=27 reconnect_ms=215 delayed=0 lost=0 t_ms=45245
+LIFELINE BEAT seq=27 rtt_ms=8 t_ms=45245
+LIFELINE BEAT seq=28 rtt_ms=0 t_ms=45737
+LIFELINE BEAT seq=29 rtt_ms=0 t_ms=46244
+LIFELINE BEAT seq=30 rtt_ms=0 t_ms=46745
+LIFELINE BEAT seq=31 rtt_ms=0 t_ms=47248
+cat /dev/lifeline
+
+beats=5 uptime=2s pid=401410
+# LIFELINE BEAT seq=32 rtt_ms=0 t_ms=47749
+LIFELINE BEAT seq=33 rtt_ms=0 t_ms=48252
+pidin | grep lifeline
+
+  282643   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  401410   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  401410   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+# LIFELINE BEAT seq=34 rtt_ms=0 t_ms=48754
+LIFELINE BEAT seq=35 rtt_ms=0 t_ms=49257
+cat /dev/lifeline
+
+beats=9 uptime=4s pid=401410
+# LIFELINE_SERVELIFELINE BEAT seq=36 rtt_ms=5 t_ms=49822
+R BEAT seq=36 total=10 t_ms=49816
+LIFELINE BEAT seq=37 rtt_ms=0 t_ms=50318
+kill 401410
+
+# LIFELINE DEAD last_seq=37 t_ms=50824
+lifeline_server &
+
+[1] 442370
+[2] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=442370 t_ms=51071
+LIFELINE RECONNECTED seq=38 reconnect_ms=318 delayed=0 lost=0 t_ms=51142
+LIFELINE BEAT seq=38 rtt_ms=0 t_ms=51142
+LIFELINE BEAT seq=39 rtt_ms=0 t_ms=51652
+LIFELINE BEAT seq=40 rtt_ms=0 t_ms=52158
+LIFELINE BEAT seq=41 rtt_ms=2 t_ms=52666
+LIFELINE BEAT seq=42 rtt_ms=0 t_ms=53166
+cat /dev/lifeline
+
+beats=5 uptime=2s pid=442370
+# LIFELINE BEAT seq=43 rtt_ms=0 t_ms=53668
+LIFELINE BEAT seq=44 rtt_ms=0 t_ms=54171
+pidin | grep lifeline
+
+LIFELINE BEAT seq=45 rtt_ms=0 t_ms=54672
+  282643   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  442370   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  442370   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+# LIFELINE BEAT seq=46 rtt_ms=0 t_ms=55175
+cat /dev/lifeline
+
+beats=9 uptime=4s pid=442370
+# LIFELINE_SERVER BEAT seq=47 LIFELINE BEAT seq=47 rtt_ms=1 t_ms=55678
+total=10 t_ms=55676
+LIFELINE BEAT seq=48 rtt_ms=0 t_ms=56184
+kill 442370
+
+# LIFELINE DEAD last_seq=48 t_ms=56686
+lifeline_server &
+
+[2] 483330
+[1] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=483330 t_ms=56798
+LIFELINE RECONNECTED seq=49 reconnect_ms=211 delayed=0 lost=0 t_ms=56897
+LIFELINE BEAT seq=49 rtt_ms=0 t_ms=56897
+LIFELINE BEAT seq=50 rtt_ms=0 t_ms=57402
+LIFELINE BEAT seq=51 rtt_ms=0 t_ms=57904
+LIFELINE BEAT seq=52 rtt_ms=0 t_ms=58405
+LIFELINE BEAT seq=53 rtt_ms=0 t_ms=58907
+cat /dev/lifeline
+
+beats=5 uptime=2s pid=483330
+# LIFELINE BEAT seq=54 rtt_ms=0 t_ms=59410
+LIFELINE BEAT seq=55 rtt_ms=0 t_ms=59912
+pidin | grep lifeline
+
+  282643   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  483330   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  483330   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+# LIFELINE BEAT seq=56 rtt_ms=0 t_ms=60413
+LIFELINE BEAT seq=57 rtt_ms=0 t_ms=60917
+cat /dev/lifeline
+
+beats=9 uptime=4s pid=483330
+# LIFELINE_SERVER BEAT seq=58 total=10 t_ms=61418
+LIFELINE BEAT seq=58 rtt_ms=1 t_ms=61419
+LIFELINE BEAT seq=59 rtt_ms=0 t_ms=61920
+kill 483330
+
+# LIFELINE DEAD last_seq=59 t_ms=62422
+lifeline_server &
+
+[1] 524290
+[2] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=524290 t_ms=62530
+LIFELINE RECONNECTED seq=60 reconnect_ms=210 delayed=0 lost=0 t_ms=62632
+LIFELINE BEAT seq=60 rtt_ms=0 t_ms=62632
+LIFELINE BEAT seq=61 rtt_ms=0 t_ms=63134
+LIFELINE BEAT seq=62 rtt_ms=0 t_ms=63636
+LIFELINE BEAT seq=63 rtt_ms=0 t_ms=64138
+LIFELINE BEAT seq=64 rtt_ms=0 t_ms=64640
+cat /dev/lifeline
+
+beats=5 uptime=2s pid=524290
+# LIFELINE BEAT seq=65 rtt_ms=0 t_ms=65142
+LIFELINE BEAT seq=66 rtt_ms=0 t_ms=65645
+shutdown
+
+LIFELINE_SERVER ERROR MsgReceive: Bad address
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+qemu-system-x86_64: terminating on signal 15 from pid 59032 (python3)

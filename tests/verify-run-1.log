@@ -1,0 +1,53 @@
+== Lifeline Lab verify: 5 run fault-injection ==
+[build] qcc lifeline_server + lifeline_client
+[build] OK
+[image] update mkqnximage snippets + rebuild image
+[image] OK (ifs.bin + disk rebuilt)
+[test] 5 run fault-injection, build id db13b2d
+[boot] waiting for server + client READY (timeout 120s)...
+[boot] server READY pid=282642
+[boot] OK: client READY
+[heartbeat] waiting for 10 beats...
+[heartbeat] OK: 10 beats
+[run 1] kill server pid=282642
+[qemu] > pidin | grep lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > kill 282642
+[run 1] client detected death: 1395 ms after last beat
+[qemu] > lifeline_server &
+[run 1] server READY again pid=360450 (restart 293 ms)
+[run 1] reconnected in 312 ms (delayed=0 lost=0)
+[qemu] > cat /dev/lifeline
+[run 1] FAIL (detection=1395ms restart=293ms reconnect=312ms delayed=0 lost=0 beats_after=5)
+[run 2] kill server pid=360450
+[qemu] > pidin | grep lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > kill 360450
+[run 2] client detected death: 502 ms after last beat
+[qemu] > lifeline_server &
+[run 2] server READY again pid=401410 (restart 721 ms)
+[run 2] reconnected in 955 ms (delayed=1 lost=0)
+[qemu] > cat /dev/lifeline
+[run 2] OK (detection=502ms restart=721ms reconnect=955ms delayed=1 lost=0 beats_after=5)
+[run 3] kill server pid=401410
+[qemu] > pidin | grep lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > kill 401410
+[run 3] client detected death: 506 ms after last beat
+[qemu] > lifeline_server &
+[run 3] server READY again pid=442370 (restart 263 ms)
+[run 3] reconnected in 363 ms (delayed=1 lost=0)
+[qemu] > cat /dev/lifeline
+[run 3] OK (detection=506ms restart=263ms reconnect=363ms delayed=1 lost=0 beats_after=5)
+[run 4] kill server pid=442370
+[qemu] > pidin | grep lifeline
+[qemu] > cat /dev/lifeline
+[qemu] > kill 442370
+[run 4] client detected death: 504 ms after last beat
+[qemu] > lifeline_server &
+[run 4] server READY again pid=483330 (restart 187 ms)
+[run 4] FAIL: client never reconnected
+[qemu] > shutdown
+[test] run table: /home/hatch/workspace/emmi/entries/qnx/tests/run-table.md
+[test] raw log: /home/hatch/workspace/emmi/entries/qnx/tests/fault-injection-20261204-0949.log
+[test] ❌ GAGAL — lihat tabel run di atas.

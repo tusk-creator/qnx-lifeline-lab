@@ -1,0 +1,72 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+Path=0 ---> Mounting file systems
+- Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+Hello, QNX!
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+Hello, QNX!
+LIFELINE_SERVER READY pid=282642 t_ms=30507
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+LIFELINE READY t_ms=30511
+LIFELINE BEAT seq=1 rtt_ms=2 t_ms=30511
+LIFELINE BEAT seq=2 rtt_ms=0 t_ms=31011
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+kill 282642
+
+# LIFELINE DEAD last_seq=2 t_ms=31518
+lifeline_server &
+
+[1] 335874
+# LIFELINE_SERVER READY pid=335874 t_ms=32722
+LIFELINE RECONNECTED seq=3 reconnect_ms=1222 delayed=1 lost=0 t_ms=32740
+LIFELINE BEAT seq=3 rtt_ms=0 t_ms=32740
+LIFELINE BEAT seq=4 rtt_ms=0 t_ms=33242
+LIFELINE BEAT seq=5 rtt_ms=0 t_ms=33744
+LIFELINE BEAT seq=6 rtt_ms=0 t_ms=34246
+LIFELINE BEAT seq=7 rtt_ms=0 t_ms=34748
+LIFELINE BEAT seq=8 rtt_ms=0 t_ms=35250
+shutdown
+
+LIFELINE_SERVER ERROR MsgReceive: Bad address
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Mounting file systems
+cat /dev/lifeline
+
+cat: /dev/lifeline: No such file or directory
+# qemu-system-x86_64: terminating on signal 15 from pid 66867 (/home/hatch/workspace/emmi/agents/self-improve/venv/bin/python)

@@ -1,0 +1,22 @@
+# QNX Software Center installer (100 MB, downloaded with the myQNX
+# login — not part of the entry; get it from qnx.com with a free account)
+downloads/
+# Compiled QNX binaries (rebuilt by `python3 main.py build`)
+build/
+# Compiled hello-world binary + built IFS image (rebuilt from hello.c /
+# image.build with mkqnximage)
+qemu-test/hello
+qemu-test/image.ifs
+# Python bytecode
+__pycache__/
+*.pyc
+# Local install log (setup-machine detail, not needed in the repo)
+install-baseline.log
+# Video capture intermediates (65+ PNG frames; the finished video,
+# its scripts, and the capture log are committed)
+video/frames/
+video/check-*.jpg
+video/v2-*.jpg
+video/concat.txt
+# OS / editor noise
+.DS_Store

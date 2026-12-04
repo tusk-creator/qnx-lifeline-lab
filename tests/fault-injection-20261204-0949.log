@@ -1,0 +1,343 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+Hello, QNX!
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+LIFELINE_SERVER READY pid=282642 t_ms=38452
+LIFELINE_SERVER BEAT seq=1 total=1 t_ms=38465
+LIFELINE READY t_ms=38466
+LIFELINE BEAT seq=1 rtt_ms=1 t_ms=38466
+Hello, QNX!
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+LIFELINE_SERVER BEAT seq=2 total=2 t_ms=38985
+LIFELINE BEAT seq=2 rtt_ms=15 t_ms=39000
+
+To exit QEMU, type <ctrl>a x
+
+[?7hLIFELINE_SERVER BEAT seq=3 total=3 t_ms=39486
+LIFELINE BEAT seq=3 rtt_ms=0 t_ms=39486
+Process count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+LIFELINE_SERVER BEAT seq=4 total=4 t_ms=39987
+LIFELINE BEAT seq=4 rtt_ms=0 t_ms=39987
+LIFELINE_SERVER BEAT seq=5 total=5 t_ms=40492
+LIFELINE BEAT seq=5 rtt_ms=4 t_ms=40496
+LIFELINE_SERVER BEAT seq=6 total=6 t_ms=40993
+LIFELINE BEAT seq=6 rtt_ms=1 t_ms=40994
+LIFELINE_SERVER BEAT seq=7 total=7 t_ms=41496
+LIFELINE BEAT seq=7 rtt_ms=0 t_ms=41496
+LIFELINE_SERVER BEAT seq=8 total=8 t_ms=41998
+LIFELINE BEAT seq=8 rtt_ms=0 t_ms=41998
+LIFELINE_SERVER BEAT seq=9 total=9 t_ms=42500
+LIFELINE BEAT seq=9 rtt_ms=0 t_ms=42500
+LIFELINE BEAT seq=10 rtt_ms=0 t_ms=43002
+LIFELINE_SERVER BEAT seq=10 total=10 t_ms=43002
+LIFELINE_SERVER BEAT seq=11 total=11 t_ms=43505
+LIFELINE BEAT seq=11 rtt_ms=0 t_ms=43505
+pidin | grep lifeline
+
+  282642   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  282642   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+  282644   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+# LIFELINE_SERVER BEAT seq=12 total=12 t_ms=44006
+LIFELINE BEAT seq=12 rtt_ms=0 t_ms=44006
+LIFELINE_SERVER BEAT seq=13 total=13 t_ms=44509
+LIFELINE BEAT seq=13 rtt_ms=0 t_ms=44509
+cat /dev/lifeline
+
+LIFELINE_SERVER BEAT seq=14 total=14 t_ms=45013
+LIFELINE BEAT seq=14 rtt_ms=3 t_ms=45017
+LIFELINE_SERVER BEAT seq=15 total=15 t_ms=45568
+LIFELINE BEAT seq=15 rtt_ms=0 t_ms=45568
+# kill 282642
+
+# LIFELINE DEAD last_seq=15 t_ms=46963
+lifeline_server &
+
+[1] 360450
+# LIFELINE_SERVER READY pid=360450 t_ms=47256
+LIFELINE_SERVER BEAT seq=16 total=1 t_ms=47274
+LIFELINE RECONNECTED seq=16 reconnect_ms=312 delayed=0 lost=0 t_ms=47275
+LIFELINE BEAT seq=16 rtt_ms=1 t_ms=47275
+LLIFELINE_SERVERIF BEAT sEeLqI=1N7E  tBEAT seq=17 rtt_ms=6 t_most=4a7l7=826 
+t_ms=
+47780
+LIFELINE_SERVERLIFELINE BEAT seq=18 rtt_ms=4 t_ms=48289
+ BEAT seq=18 total=3 t_ms=48285
+LLIFELINE BEAT seq=19 rtt_ms=3 t_ms=48791
+IFELINE_SERVER BEAT seq=19 total=4 t_ms=48788
+LIFELINE_SERVELIFELINE BEAT seq=20 rtt_mR BEAT seq=20s=5 t_m s=49295
+total=5 t_ms=49294
+LIFELINE_SERVER BEAT seq=21 total=6 t_ms=49791
+LIFELINE BEAT seq=21 rtt_ms=1 t_ms=49792
+LIFELINE BEAT seq=22 rtt_ms=0 t_ms=50292
+LIFELINE_SERVER BEAT seq=22 total=7 t_ms=50292
+cat /dev/lifeline
+
+# LIFELINE_SERVER BEAT seq=23 total=8 t_ms=50795
+LIFELINE BEAT seq=23 rtt_ms=4 t_ms=50799
+LLIFELINE BEAT seq=24 rtt_ms=0 t_ms=51298
+IFELINE_SERVER BEAT seq=24 total=9 t_ms=51297
+pidin | grep lifeline
+
+  282644   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  360450   1 proc/boot/lifeline_server     10r RECEIVE        2                           
+  360450   2 proc/boot/lifeline_server     10r RECEIVE        1                           
+# LLIFELINE BEAT seq=25 rtt_ms=0 t_ms=51800
+IFELINE_SERVER BEAT seq=25 total=10 t_ms=51799
+LIFELINE_SERVER BEAT seq=26 LIFELINE BEAT seq=26 rtt_ms=0 t_ms=52310
+total=11 t_ms=52310
+cat /dev/lifeline
+
+# LLIFELINE BEAT seq=27 rtt_ms=3 t_ms=52852
+IFELINE_SERVER BEAT seq=27 total=12 t_ms=52849
+kill 360LIFELINE BEAT seq=28 rtt_ms=0 t_ms=53450
+LIFELINE_SERVER BEAT seq=28 total=13 t_ms=53450
+450
+
+# LIFELINE DEAD last_seq=28 t_ms=53952
+lifeline_server &
+
+[2] 401410
+[1] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=401410 t_ms=54673
+LIFELINE RECONNECTED seq=29 reconnect_ms=955 delayed=1 lost=0 t_ms=54907
+LIFELINE BEAT seq=29 rtt_ms=1 t_ms=54907
+LIFELINE_SERVER BEAT seq=29 total=1 t_ms=54905
+LIFELINE_SERVELIFELINE BEAT seq=30 rtt_ms=0 t_ms=55482
+R BEAT seq=30 total=2 t_ms=55482
+LIFELINE_SERVELIFELINE BEAT seq=31 rtt_ms=0 t_ms=55990
+R BEAT seq=31 total=3 t_ms=55989
+LIFELINE_SERVER BEAT seq=32 total=4 t_ms=56495
+LIFELINE BEAT seq=32 rtt_ms=12 t_ms=56505
+LLIFELINE_SERVEIFELINE BEAT seq=33 rtt_ms=0 t_ms=56995
+R BEAT seq=33 total=5 t_ms=56994
+LIFELINE_SERVER BEAT seq=34 total=6 t_ms=57496
+LIFELINE BEAT seq=34 rtt_ms=0 t_ms=57497
+cat /dev/lifeline
+
+# LLIFELINE BEAT seq=35 rtt_ms=0 tI_FmEsL=I5N7E9_9S9E
+R
+VER BEAT seq=35 total=7 t_ms=57998
+LIFELINE_SERVER BEAT seq=36 total=8 t_ms=58503
+LIFELINE BEAT seq=36 rtt_ms=0 t_ms=58503
+pidin | grep lifeline
+
+LIFELINE_SERVER BEAT seq=37 total=9 t_ms=59004
+LIFELINE BEAT seq=37 rtt_ms=0 t_ms=59004
+  282644   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  401410   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  401410   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+# LIFELINE_SERVER BEAT seq=38 total=10 t_ms=59505
+LIFELINE BEAT seq=38 rtt_ms=1 t_ms=59506
+cat /dev/lifeline
+
+# LIFELINE_SERVER BEAT seq=39 total=11 t_ms=60008
+LIFELINE BEAT seq=39 rtt_ms=1 t_ms=60009
+LIFELINE BEAT seq=40 rtt_ms=0 t_ms=60510
+LIFELINE_SERVER BEAT seq=40 total=12 t_ms=60510
+kill 401410
+
+# LIFELINE DEAD last_seq=40 t_ms=61016
+lifeline_server &
+
+[1] 442370
+[2] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=442370 t_ms=61279
+LIFELINE_SERVELIFELINE RECONNECTED seq=41 reconnect_ms=363 delayed=1 lost=0 t_ms=61379
+R BEAT seq=41 total=1 t_ms=61LIFELINE BEAT seq=41 377
+rtt_ms=2 t_ms=61379
+LIFELINE_SERVELIFELINE BEAT seq=42 rtt_ms=0 t_ms=61879
+R BEAT seq=42 total=2 t_ms=61878
+LIFELINE_SERVELRIFELINE BEAT seq=43 rtt_ms=0  BtE_AmT sesq==64233 80
+total=3 t_ms=62380
+LLIFELINE_SERVER BEAT seq=44 total=4 t_ms=62881
+IFELINE BEAT seq=44 rtt_ms=0 t_ms=62882
+LIFELINE_SERVELIFELINE BEAT seq=45 rtt_ms=1 t_ms=63385
+R BEAT seq=45 total=5 t_ms=63383
+LIFELINE_SERVER BEAT seq=46 total=6 t_ms=63890
+LIFELINE BEAT seq=46 rtt_ms=2 t_ms=63892
+LIFELINE_SERVELIFELINE BEAT seq=47 rtt_ms=0 t_ms=64391
+R BEAT seq=47 total=7 t_ms=64391
+LIFELINE_SERVELIFELINE BEAT seq=48 rtt_ms=3 t_ms=64908
+R BEAT seq=48 total=8 t_ms=64906
+cat /dev/lifeline
+
+LIFELINE_SERVELR BEAT seq=49 total=9 t_ms=65409
+IFELINE BEAT seq=49 rtt_ms=1 t_ms=65410
+LIFELINE_SERVER BEAT seq=50 total=10 t_ms=65911
+# LIFELINE BEAT seq=50 rtt_ms=0 t_ms=65911
+pidin | grep lifeline
+
+  282644   1 proc/boot/lifeline_client     10r NANOSLEEP                                  
+  442370   1 proc/boot/lifeline_server     10r RECEIVE        1                           
+  4423LIFELINE BEAT seq=51 rtt_ms=3 t_ms=66480
+70   2 proc/boot/lifeline_server     10r RECEIVE        2                           
+LIFELINE_SERVER BEAT seq=51 total=11 t_ms=66476
+# LIFELINE_SERVELIFELINE BEAT seq=52 rtt_ms=0 t_ms=66978
+R BEAT seq=52 total=12 t_ms=66978
+cat /dev/lifeline
+
+# LILIFELINE_SERVEFELINE BEAT seq=53 rtt_ms=0 t_ms=67482
+R BEAT seq=53 total=13 t_ms=67482
+LIFELINE_SERVELIFELINE BEAT seq=54 rtt_ms=0 t_ms=67982
+R BEAT seq=54 total=14 t_ms=67982
+kill 442370
+
+# LIFELINE DEAD last_seq=54 t_ms=68486
+lifeline_server &
+
+[2] 483330
+[1] - Terminated           lifeline_server 
+# LIFELINE_SERVER READY pid=483330 t_ms=68673
+LILFELINE RECONNECTED seq=55 reconnect_ms=220 delayed=1 lost=0 ItF_EmLsI=N6E8_7S0E6R
+V
+ELR BIEFAETL IsNeEq =B5E5A Tt seq=55 rtt_ms=0 ot_mts=68706
+al=1 t_ms=68706
+LIFELINE_SERVELIFELINE BEAT seq=56 rtt_ms=0 t_ms=69208
+R BEAT seq=56 total=2 t_ms=69207
+LIFELINE_SERVER BEAT seq=57 total=3 t_ms=69709
+LIFELINE BEAT seq=57 rtt_ms=3 t_ms=69712
+LIFELINE_SERVER BEAT seq=58 total=4 t_ms=70211
+LIFELINE BEAT seq=58 rtt_ms=1 t_ms=70212
+LIFELINE_SERVELIFELINE BEAT seq=59 rtt_ms=3 t_ms=70717
+R BEAT seq=59 total=5 t_ms=70715
+LLIFELINE BEAT seq=60 rtt_ms=0 t_Ims=71216
+FELINE_SERVER BEAT seq=60 total=6 t_ms=71215
+LIFELINE_SERVER BEAT seq=61 total=7 t_ms=71718
+LIFELINE BEAT seq=61 rtt_ms=1 t_ms=71719
+LIFLIFELINE BEAT seq=62 rtt_ms=0 t_ms=72220
+ELINE_SERVER BEAT seq=62 total=8 t_ms=72220
+LIFELINE_SERVELIFELINE BEAT seq=63 rtt_ms=9 t_ms=72762
+R BEAT seq=63 total=9 t_ms=72753
+LIFELINE_SERVELIFELINE BEAT seq=64 rtt_ms=0 t_ms=73254
+R BEAT seq=64 total=10 t_ms=73254
+LIFELINE_SERVER BEAT seq=65 total=11 t_ms=73758
+LIFELINE BEAT seq=65 rtt_ms=1 t_ms=73759
+LIFELINE_SERVER BEAT seq=66 total=12 t_ms=74492
+LIFELINE BEAT seq=66 rtt_ms=1 t_ms=74493
+LIFELINE BEAT seq=67 rtt_ms=0 t_ms=74998
+LIFELINE_SERVER BEAT seq=67 total=13 t_ms=74997
+LIFELLIINE BEAT seq=68 rtt_ms=1 t_ms=75501
+FELINE_SERVER BEAT seq=68 total=14 t_ms=75500
+LLIFELINE BEAT seq=69 rtt_ms=I0 t_ms=76001
+FELINE_SERVER BEAT seq=69 total=15 t_ms=76000
+LIFELINE_SERVELIFELINE BEAT seq=70 rtt_ms=0 t_ms=76504
+R BEAT seq=70 total=16 t_ms=76504
+LIFELINE_SERVELIFELINE BEAT seq=71 rtt_ms=0 t_ms=77006
+R BEAT seq=71 total=17 t_ms=77006
+LIFELINE BEAT seq=72 rtt_ms=0 t_ms=77507
+LIFELINE_SERVER BEAT seq=72 total=18 t_ms=77507
+LIFELINE_SERVELIFELINE BEAT seq=73 rtt_ms=0 t_ms=78010
+R BEAT seq=73 total=19 t_ms=78009
+LIFELINE_SERVELIFELINE BEAT seq=74 rtt_ms=0 t_ms=78512
+R BEAT seq=74 total=20 t_ms=78511
+LIFELINE_SERVELIFELINE BEAT seq=75 rtt_ms=3 t_ms=79017
+R BEAT seq=75 total=21 t_ms=79014
+LIFELINE BEAT seq=76 rtt_ms=0 t_ms=79516
+LIFELINE_SERVER BEAT seq=76 total=22 t_ms=79517
+LILIFELINE BEAT seq=77 rtt_ms=0 t_ms=80018
+FELINE_SERVER BEAT seq=77 total=23 t_ms=80018
+LIFELINE BEAT seq=78 rtt_ms=0 t_ms=80521
+LIFELINE_SERVER BEAT seq=78 total=24 t_ms=80520
+LIFELINE_SERVELIFELINE BEAT seq=79 rtt_ms=0 t_ms=81023
+R BEAT seq=79 total=25 t_ms=81022
+LIFELINE_SERVELIFELINE BEAT seq=80 rtt_ms=7 t_mR BEAT seq=80 total=26 t_ms=81524
+s=81532
+LIFELINE_SERVELIFELINE BEAT seq=81 rtt_ms=0 t_ms=82036
+R BEAT seq=81 total=27 t_ms=82036
+LIFELINE_SERVELIFELINE BEAT seq=82 rtt_ms=53 t_ms=82591
+R BEAT seq=82 total=28 t_ms=82537
+LLIFELINE BEAT seq=83 rtt_ms=0 t_ms=83046
+IFELINE_SERVER BEAT seq=83 total=29 t_ms=83046
+LIFELINE_SERVER BEAT seq=84 total=30 t_ms=83613
+LIFELINE BEAT seq=84 rtt_ms=1 t_ms=83613
+LIFELINE_SERVER BEAT seq=85 total=31 t_ms=84199
+LIFELINE BEAT seq=85 rtt_ms=1 t_ms=84200
+LLIFELINE BEAT seq=86 rtt_ms=1 t_ms=84703
+IFELINE_SERVER BEAT seq=86 total=32 t_ms=84702
+LIFELINE_SERVELIFELINE BEAT seq=87 rtt_ms=0 t_ms=85205
+R BEAT seq=87 total=33 t_ms=85204
+LLIFELINE BEAT seq=88 rtt_ms=1 t_ms=85707
+IFELINE_SERVER BEAT seq=88 total=34 t_ms=85706
+LLIFELINE BEAT seq=89 rtt_ms=2 t_ms=86220
+IFELINE_SERVER BEAT seq=89 total=35 t_ms=86217
+LIFELINE_SERVER BEAT seq=90 total=36 t_ms=86748
+LIFELINE BEAT seq=90 rtt_ms=36 t_ms=86762
+LIFELIFELINE BEAT seq=91 rtt_ms=1 t_ms=87227
+LINE_SERVER BEAT seq=91 total=37 t_ms=87226
+LLIFELINE BEAT seq=92 rtt_ms=0 t_ms=877IFEL2I8N
+E_
+SERVER BEAT seq=92 total=38 t_ms=87727
+LIFELINE_SERVER BEAT seq=93 total=39 t_ms=88230
+LIFELINE BEAT seq=93 rtt_ms=12 t_ms=88243
+LIFELINE_SERVER BEAT seq=94 total=40 t_ms=88731
+LIFELINE BEAT seq=94 rtt_ms=1 t_ms=88732
+LLIFELINE BEAT seq=95 rtt_ms=0 t_ms=89233
+IFELINE_SERVER BEAT seq=95 total=41 t_ms=89232
+LIFELINE_SERVELIFELINE BEAT seq=96 rtt_ms=0 t_ms=89733
+R BEAT seq=96 total=42 t_ms=89733
+LIFELINE_SERVELR BEAT seq=97 total=43 t_ms=90234
+IFELINE BEAT seq=97 rtt_ms=0 t_ms=90235
+LIFELINE_SERVELIFELINE BEAT seq=98 rtt_ms=0 t_ms=90737
+R BEAT seq=98 total=44 t_ms=90736
+LLIFELINE BEAT seq=99 rtt_ms=0 t_ms=91239
+IFELINE_SERVER BEAT seq=99 total=45 t_ms=91238
+LIFELINE_SERVER BEAT seq=100 total=46 t_ms=91741
+LIFELINE BEAT seq=100 rtt_ms=1 t_ms=91742
+LIFELINE_SERVER BEAT seq=101 total=47 t_ms=92242
+LIFELINE BEAT seq=101 rtt_ms=8 t_ms=92250
+LIFELINE_SERVER BEAT seq=102 total=48 t_ms=92744
+LIFELINE BEAT seq=102 rtt_ms=1 t_ms=92745
+LIFELINE_SERVER BEAT seq=103 total=49 t_ms=93245
+LIFELINE BEAT seq=103 rtt_ms=1 t_ms=93246
+LIFELINE_SERVELIFELINE BEAT seq=104 rtt_ms=0 t_ms=93747
+R BEAT seq=104 total=50 t_ms=93746
+LIFELINE_SERVELIFELINE BEAT seq=105 rtt_ms=0 t_ms=94249
+R BEAT seq=105 total=51 t_ms=94248
+LLIFELINE BEAT seq=106 rtt_ms=4 t_ms=94759
+IFELINE_SERVER BEAT seq=106 total=52 t_ms=94755
+LIFELINE_SERVER LIFELINE BEAT seq=107 rtt_ms=10 t_ms=95266
+BEAT seq=107 total=53 t_ms=95256
+LILIFELINE BEAT seq=108 rtt_ms=5 t_ms=95768
+FELINE_SERVER BEAT seq=108 total=54 t_ms=95763
+LLIFELINE BEAT seq=109 rtt_ms=0 t_ms=96265
+IFELINE_SERVER BEAT seq=109 total=55 t_ms=96264
+LILFELINE_SERVEIFELINE BEAT seq=110 rtt_ms=0 t_ms=96767
+R BEAT seq=110 total=56 t_ms=96768
+LIFELINE BEAT seq=111 rtt_ms=3 t_ms=97277
+LIFELINE_SERVER BEAT seq=111 total=57 t_ms=97273
+LIFELIFELINE BEAT seq=112 rtt_ms=4 t_ms=97779
+LINE_SERVER BEAT seq=112 total=58 t_ms=97775
+LIFELINE BEAT seq=113 rtt_ms=2 t_ms=98283
+LIFELINE_SERVER BEAT seq=113 total=59 t_ms=98281
+LIFELINE_SERVELIFELINE BEAT seq=114 rtt_ms=0 t_ms=98783
+R BEAT seq=114 total=60 t_ms=98782
+shutdown
+
+LIFELINE BEAT seq=115 rtt_ms=42 t_ms=99376
+LIFELINE_SERVER BEAT seq=115 total=61 t_ms=99334
+LIFELINE_SERVELIFELINE BEAT seq=116 rtt_ms=1 t_ms=99854
+R BEAT seq=116 total=62 t_ms=99852
+LIFELINE_SERVER ERROR MsgReceive: Bad address
+qemu-system-x86_64: terminating on signal 15 from pid 26325 (python3)

@@ -1,0 +1,210 @@
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+Hello, QNX!
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+LIFELINE_SERVER READY pid=282642 t_ms=25928
+Hello, QNX!
+LIFELINE READY t_ms=25934
+LIFELINE BEAT seq=1 rtt_ms=0 t_ms=25934
+sysname=QNX release=8.0.0 version=2026/10/30-09:10:05EDT machine=x86pc nodename=noname
+
+To exit QEMU, type <ctrl>a x
+
+[?7hLIFELINE BEAT seq=2 rtt_ms=0 t_ms=26435
+Process count:23
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+LIFELINE BEAT seq=3 rtt_ms=0 t_ms=26936
+LIFELINE BEAT seq=4 rtt_ms=0 t_ms=27440
+LIFELINE BEAT seq=5 rtt_ms=0 t_ms=27943
+LIFELINE BEAT seq=6 rtt_ms=0 t_ms=28444
+LIFELINE BEAT seq=7 rtt_ms=0 t_ms=28946
+LIFELINE BEAT seq=8 rtt_ms=0 t_ms=29448
+cat /dev/lifeline
+
+beats=8 uptime=3s pid=282642
+# LIFELINE BEAT seq=9 rtt_ms=0 t_ms=29949
+LIFELINE_SERVER BEAT seq=10 total=10 t_ms=30451
+LIFELINE BEAT seq=10 rtt_ms=0 t_ms=30452
+LIFELINE BEAT seq=11 rtt_ms=0 t_ms=30952
+LIFELINE BEAT seq=12 rtt_ms=0 t_ms=31454
+LIFELINE BEAT seq=13 rtt_ms=0 t_ms=31957
+LIFELINE BEAT seq=14 rtt_ms=0 t_ms=32460
+LIFELINE BEAT seq=15 rtt_ms=0 t_ms=32961
+LIFELINE BEAT seq=16 rtt_ms=0 t_ms=33462
+LIFELINE BEAT seq=17 rtt_ms=0 t_ms=33965
+LIFELINE BEAT seq=18 rtt_ms=0 t_ms=34468
+LIFELINE BEAT seq=19 rtt_ms=0 t_ms=34969
+LIFELINE_SERVER BEAT seq=20 total=20 t_ms=35470
+LIFELINE BEAT seq=20 rtt_ms=0 t_ms=35470
+LIFELINE BEAT seq=21 rtt_ms=0 t_ms=35971
+LIFELINE BEAT seq=22 rtt_ms=0 t_ms=36473
+LIFELINE BEAT seq=23 rtt_ms=0 t_ms=36975
+LIFELINE BEAT seq=24 rtt_ms=0 t_ms=37477
+LIFELINE BEAT seq=25 rtt_ms=0 t_ms=37979
+LIFELINE BEAT seq=26 rtt_ms=0 t_ms=38481
+LIFELINE BEAT seq=27 rtt_ms=0 t_ms=38984
+LIFELINE BEAT seq=28 rtt_ms=0 t_ms=39486
+cat /dev/lifeline
+
+beats=28 uptime=13s pid=282642
+# LIFELINE BEAT seq=29 rtt_ms=0 t_ms=39987
+LIFELINE_SERVER BEAT seq=30 total=30 t_ms=40488
+LIFELINE BEAT seq=30 rtt_ms=0 t_ms=40489
+LIFELINE BEAT seq=31 rtt_ms=0 t_ms=40990
+LIFELINE BEAT seq=32 rtt_ms=0 t_ms=41494
+LIFELINE BEAT seq=33 rtt_ms=0 t_ms=41996
+LIFELINE BEAT seq=34 rtt_ms=0 t_ms=42498
+LIFELINE BEAT seq=35 rtt_ms=0 t_ms=42999
+LIFELINE BEAT seq=36 rtt_ms=0 t_ms=43501
+LIFELINE BEAT seq=37 rtt_ms=0 t_ms=44003
+LIFELINE BEAT seq=38 rtt_ms=0 t_ms=44506
+LIFELINE BEAT seq=39 rtt_ms=0 t_ms=45008
+LIFELINE_SERVER BEAT seq=40 total=40 t_ms=45510
+LIFELINE BEAT seq=40 rtt_ms=0 t_ms=45511
+LIFELINE BEAT seq=41 rtt_ms=0 t_ms=46012
+LIFELINE BEAT seq=42 rtt_ms=0 t_ms=46514
+LIFELINE BEAT seq=43 rtt_ms=0 t_ms=47015
+LIFELINE BEAT seq=44 rtt_ms=0 t_ms=47517
+LIFELINE BEAT seq=45 rtt_ms=0 t_ms=48020
+LIFELINE BEAT seq=46 rtt_ms=0 t_ms=48521
+LIFELINE BEAT seq=47 rtt_ms=0 t_ms=49024
+LIFELINE BEAT seq=48 rtt_ms=0 t_ms=49525
+cat /dev/lifeline
+
+beats=48 uptime=23s pid=282642
+# LIFELINE BEAT seq=49 rtt_ms=0 t_ms=50027
+LIFELINE_SERVER BEAT seq=50 total=50 t_ms=50529
+LIFELINE BEAT seq=50 rtt_ms=0 t_ms=50529
+LIFELINE BEAT seq=51 rtt_ms=0 t_ms=51032
+LIFELINE BEAT seq=52 rtt_ms=0 t_ms=51535
+LIFELINE BEAT seq=53 rtt_ms=0 t_ms=52036
+LIFELINE BEAT seq=54 rtt_ms=0 t_ms=52572
+LIFELINE BEAT seq=55 rtt_ms=0 t_ms=53075
+LIFELINE BEAT seq=56 rtt_ms=0 t_ms=53577
+LIFELINE BEAT seq=57 rtt_ms=0 t_ms=54079
+LIFELINE BEAT seq=58 rtt_ms=0 t_ms=54585
+LIFELINE BEAT seq=59 rtt_ms=0 t_ms=55087
+LIFELINE_SERVER BEAT seq=60 total=60 t_ms=55593
+LIFELINE BEAT seq=60 rtt_ms=0 t_ms=55593
+LIFELINE BEAT seq=61 rtt_ms=0 t_ms=56097
+LIFELINE BEAT seq=62 rtt_ms=0 t_ms=56599
+LIFELINE BEAT seq=63 rtt_ms=0 t_ms=57101
+LIFELINE BEAT seq=64 rtt_ms=0 t_ms=57603
+LIFELINE BEAT seq=65 rtt_ms=0 t_ms=58105
+LIFELINE BEAT seq=66 rtt_ms=0 t_ms=58607
+LIFELINE BEAT seq=67 rtt_ms=0 t_ms=59110
+LIFELINE BEAT seq=68 rtt_ms=0 t_ms=59611
+cat /dev/lifeline
+
+beats=68 uptime=33s pid=282642
+# LIFELINE BEAT seq=69 rtt_ms=0 t_ms=60113
+LIFELINE_SERVER BEAT seq=70 total=70 t_ms=60615
+LIFELINE BEAT seq=70 rtt_ms=0 t_ms=60615
+LIFELINE BEAT seq=71 rtt_ms=0 t_ms=61117
+LIFELINE BEAT seq=72 rtt_ms=0 t_ms=61619
+LIFELINE BEAT seq=73 rtt_ms=0 t_ms=62121
+LIFELINE BEAT seq=74 rtt_ms=0 t_ms=62623
+LIFELINE BEAT seq=75 rtt_ms=0 t_ms=63126
+LIFELINE BEAT seq=76 rtt_ms=0 t_ms=63627
+LIFELINE BEAT seq=77 rtt_ms=0 t_ms=64129
+LIFELINE BEAT seq=78 rtt_ms=0 t_ms=64637
+LIFELINE BEAT seq=79 rtt_ms=0 t_ms=65140
+LIFELINE_SERVER BEAT seq=80 total=80 t_ms=65642
+LIFELINE BEAT seq=80 rtt_ms=0 t_ms=65642
+LIFELINE BEAT seq=81 rtt_ms=0 t_ms=66145
+LIFELINE BEAT seq=82 rtt_ms=0 t_ms=66656
+LIFELINE BEAT seq=83 rtt_ms=0 t_ms=67158
+LIFELINE BEAT seq=84 rtt_ms=0 t_ms=67660
+LIFELINE BEAT seq=85 rtt_ms=0 t_ms=68164
+LIFELINE BEAT seq=86 rtt_ms=0 t_ms=68665
+LIFELINE BEAT seq=87 rtt_ms=0 t_ms=69167
+LIFELINE BEAT seq=88 rtt_ms=0 t_ms=69669
+cat /dev/lifeline
+
+beats=88 uptime=44s pid=282642
+# LIFELINE BEAT seq=89 rtt_ms=0 t_ms=70170
+LIFELINE_SERVER BEAT seq=90 total=90 t_ms=70671
+LIFELINE BEAT seq=90 rtt_ms=0 t_ms=70671
+LIFELINE BEAT seq=91 rtt_ms=0 t_ms=71225
+LIFELINE BEAT seq=92 rtt_ms=0 t_ms=71727
+LIFELINE BEAT seq=93 rtt_ms=0 t_ms=72228
+LIFELINE BEAT seq=94 rtt_ms=0 t_ms=72734
+LIFELINE BEAT seq=95 rtt_ms=0 t_ms=73236
+LIFELINE BEAT seq=96 rtt_ms=0 t_ms=73742
+LIFELINE BEAT seq=97 rtt_ms=0 t_ms=74245
+LIFELINE BEAT seq=98 rtt_ms=0 t_ms=74745
+LIFELINE BEAT seq=99 rtt_ms=0 t_ms=75247
+LIFELINE_SERVER BEAT seq=100 total=100 t_ms=75750
+LIFELINE BEAT seq=100 rtt_ms=0 t_ms=75750
+LIFELINE BEAT seq=101 rtt_ms=0 t_ms=76251
+LIFELINE BEAT seq=102 rtt_ms=0 t_ms=76754
+LIFELINE BEAT seq=103 rtt_ms=0 t_ms=77255
+LIFELINE BEAT seq=104 rtt_ms=0 t_ms=77757
+LIFELINE BEAT seq=105 rtt_ms=0 t_ms=78259
+LIFELINE BEAT seq=106 rtt_ms=0 t_ms=78762
+LIFELINE BEAT seq=107 rtt_ms=0 t_ms=79264
+LIFELINE BEAT seq=108 rtt_ms=0 t_ms=79765
+cat /dev/lifeline
+
+beats=108 uptime=54s pid=282642
+# LIFELINE BEAT seq=109 rtt_ms=0 t_ms=80267
+LIFELINE_SERVER BEAT seq=110 total=110 t_ms=80768
+LIFELINE BEAT seq=110 rtt_ms=0 t_ms=80768
+LIFELINE BEAT seq=111 rtt_ms=0 t_ms=81271
+LIFELINE BEAT seq=112 rtt_ms=0 t_ms=81772
+LIFELINE BEAT seq=113 rtt_ms=0 t_ms=82274
+LIFELINE BEAT seq=114 rtt_ms=0 t_ms=82776
+LIFELINE BEAT seq=115 rtt_ms=1 t_ms=83280
+LIFELINE BEAT seq=116 rtt_ms=0 t_ms=83780
+LIFELINE BEAT seq=117 rtt_ms=0 t_ms=84282
+LIFELINE BEAT seq=118 rtt_ms=0 t_ms=84784
+LIFELINE BEAT seq=119 rtt_ms=0 t_ms=85287
+LIFELINE_SERVER BEAT seq=120 total=120 t_ms=85788
+LIFELINE BEAT seq=120 rtt_ms=0 t_ms=85788
+LIFELINE BEAT seq=121 rtt_ms=0 t_ms=86289
+LIFELINE BEAT seq=122 rtt_ms=0 t_ms=86791
+LIFELINE BEAT seq=123 rtt_ms=0 t_ms=87294
+LIFELINE BEAT seq=124 rtt_ms=0 t_ms=87795
+LIFELINE BEAT seq=125 rtt_ms=0 t_ms=88298
+LIFELINE BEAT seq=126 rtt_ms=0 t_ms=88799
+LIFELINE BEAT seq=127 rtt_ms=0 t_ms=89302
+shutdown
+
+LIFELINE BEAT seq=128 rtt_ms=0 t_ms=89803
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+qemu-system-x86_64: terminating on signal 15 from pid 64733 (python3)

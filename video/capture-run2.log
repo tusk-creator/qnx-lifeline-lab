@@ -1,0 +1,5 @@
+[capture] dashboard pid=88291, waiting for live state...
+[capture] LIVE. server pid=282642 client beats=2
+[capture] POST /api/kill
+[capture] kill -> b'{"ok": true, "msg": "killed pid 282642"}'
+[capture] DONE: 65 frames, reconnect=1127 ms detection=502 ms

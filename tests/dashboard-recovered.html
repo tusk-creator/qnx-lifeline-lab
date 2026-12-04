@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QNX Lifeline Lab — Live</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0e14; color: #e6e9ef;
+         font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
+  h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: .5px; }
+  h1 span { color: #4ade80; }
+  .tagline { font-size: 20px; color: #9aa4b2; margin: 0 0 4px; }
+  .tagline b { color: #e6e9ef; }
+  .sub { color: #7c8694; font-size: 13px; margin-bottom: 22px; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border-radius: 14px; padding: 20px 22px; border: 2px solid #2a3340;
+           background: #12161f; min-height: 150px; }
+  .panel .label { font-size: 13px; letter-spacing: 2px; color: #9aa4b2;
+                  text-transform: uppercase; }
+  .panel .state { font-size: 44px; font-weight: 800; line-height: 1.15; }
+  .panel .meta { font-size: 15px; color: #c3cad4; margin-top: 6px;
+                 line-height: 1.5; }
+  .panel.up { border-color: #22c55e; }
+  .panel.up .state { color: #4ade80; }
+  .panel.down { border-color: #ef4444; background: #1f1113; }
+  .panel.down .state { color: #f87171; }
+  .panel.booting { border-color: #f59e0b; }
+  .panel.booting .state { color: #fbbf24; }
+  .bigrow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+            margin-top: 16px; }
+  .card { border-radius: 14px; padding: 20px 22px; border: 2px solid #2a3340;
+          background: #12161f; }
+  .card .label { font-size: 13px; letter-spacing: 2px; color: #9aa4b2;
+                 text-transform: uppercase; }
+  .bignum { font-size: 72px; font-weight: 800; line-height: 1.05;
+            color: #4ade80; }
+  .bignum small { font-size: 26px; color: #9aa4b2; font-weight: 600; }
+  .bignum.none { color: #5b6572; }
+  .card .meta { font-size: 14px; color: #c3cad4; margin-top: 6px;
+                line-height: 1.55; }
+  .card .meta.diag { color: #fbbf24; }
+  .card.champion { border-color: #f59e0b; }
+  .card.champion .bignum { color: #fbbf24; }
+  .controls { margin-top: 16px; display: flex; gap: 12px; }
+  button { font-size: 18px; font-weight: 700; padding: 14px 26px;
+           border-radius: 10px; border: none; cursor: pointer; }
+  #kill-btn { background: #dc2626; color: #fff; }
+  #kill-btn:disabled { background: #3a2024; color: #8a6a6e;
+                       cursor: not-allowed; }
+  #restart-btn { background: #1d4ed8; color: #fff; }
+  #restart-btn:disabled { background: #1c2733; color: #667085;
+                          cursor: not-allowed; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 56px;
+          margin-top: 10px; }
+  .bars div { flex: 1; background: #22c55e; min-height: 2px;
+              border-radius: 2px 2px 0 0; }
+  .bars div.slow { background: #f59e0b; }
+  .timeline { margin-top: 16px; }
+  .timeline ul { list-style: none; margin: 8px 0 0; padding: 0;
+                 font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+                 font-size: 13.5px; line-height: 1.75; color: #c3cad4; }
+  .foot { margin-top: 18px; color: #7c8694; font-size: 13px; line-height: 1.6; }
+  @media (max-width: 700px) {
+    .panels, .bigrow { grid-template-columns: 1fr; }
+    .bignum { font-size: 56px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>QNX <span>LIFELINE LAB</span></h1>
+  <p class="tagline">The server died. <b>The app didn't.</b></p>
+  <p class="sub">Live microkernel-isolation lab &mdash; QNX 8.0 / QEMU x86_64
+    &middot; resource manager <code>/dev/lifeline</code> + message-passing
+    heartbeat (500 ms) &middot; press KILL SERVER and watch the client survive.</p>
+
+  <div class="panels">
+    <div class="panel up" id="server-panel">
+      <div class="label">Server &mdash; resource manager /dev/lifeline</div>
+      <div class="state" id="server-state">ALIVE</div>
+      <div class="meta" id="server-meta">pid=335874  ·  server beats served: 0</div>
+    </div>
+    <div class="panel up" id="client-panel">
+      <div class="label">Client &mdash; heartbeat via message passing</div>
+      <div class="state" id="client-state">ALIVE — BEATING</div>
+      <div class="meta" id="client-meta">beats: 7  ·  last seq=7  ·  last rtt=0 ms  ·  last beat 0.4 s ago</div>
+    </div>
+  </div>
+
+  <div class="bigrow">
+    <div class="card">
+      <div class="label">Last reconnect &mdash; this session</div>
+      <div class="bignum " id="reconnect-num">1413<small> ms</small></div>
+      <div class="meta" id="reconnect-meta">Kill #1 (this session)  ·  detected in 502 ms  ·  delayed=1  ·  lost=0  ·  beats after recovery keep coming.</div>
+      <div class="meta diag" id="diagnosis">RECOVERED, SLOWER THAN USUAL — 1413 ms, above the usual live envelope (~1.1–1.3 s) but inside the 2000 ms criterion; likely host load under TCG.</div>
+      <div class="bars" id="rtt-bars"><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:16%" title="1 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div></div>
+      <div class="meta" id="rtt-meta">Heartbeat round-trip (ms), last 40 beats.</div>
+    </div>
+    <div class="card champion">
+      <div class="label">Champion &mdash; verified session, not a live claim</div>
+      <div class="bignum">210<small> ms</small></div>
+      <div class="meta">Run 5 &middot; build 4ef5bc9 &middot; session
+        04 Dec 2026 10:49 WIB &middot; 5/5 runs passed &middot;
+        detection 502&ndash;506 ms &middot; reconnect 210&ndash;318 ms
+        &middot; 0 beats lost. Full table: tests/run-table.md</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="kill-btn" >KILL SERVER</button>
+    <button id="restart-btn" disabled>RESTART SERVER</button>
+  </div>
+
+  <div class="card timeline">
+    <div class="label">Event timeline</div>
+    <ul id="events"><li>11:12:34  Client reconnected in 1413 ms (delayed=1 lost=0)</li><li>11:12:34  Server READY again (pid=335874)</li><li>11:12:34  Watchdog: restarting server</li><li>11:12:33  Client detected server death (last_seq=4)</li><li>11:12:33  KILL SERVER (pid=282642) — kill #1</li><li>11:12:31  Client READY</li><li>11:12:31  Server READY again (pid=282642)</li><li>11:11:47  Dashboard starting — booting QEMU</li></ul>
+  </div>
+
+  <p class="foot">QNX Software Development Platform 8.0 (SDP 8.0) &middot;
+    QEMU 8.2.2 (TCG, -cpu max -smp 2 -m 1G) &middot; toolchain qcc
+    gcc_ntox86_64 12.2.0 &middot; watchdog auto-restarts the server ~1 s
+    after the client reports the death (same host action as the verified
+    fault-injection runs) &middot; the client reconnects by itself.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+async function post(path) {
+  try { await fetch(path, {method: 'POST'}); } catch (e) {}
+  refresh();
+}
+$('kill-btn').onclick = () => post('/api/kill');
+$('restart-btn').onclick = () => post('/api/restart');
+function setPanel(panel, stateEl, cls, word) {
+  panel.className = 'panel ' + cls;
+  stateEl.textContent = word;
+}
+async function refresh() {
+  let s;
+  try {
+    const r = await fetch('/api/state');
+    s = await r.json();
+  } catch (e) { return; }
+  const sp = $('server-panel'), cp = $('client-panel');
+  if (s.server.state === 'UP') {
+    setPanel(sp, $('server-state'), 'up', 'ALIVE');
+    $('server-meta').textContent =
+      'pid=' + s.server.pid + '  ·  server beats served: ' + s.server.beats +
+      (s.resmgr ? '  ·  /dev/lifeline: ' + s.resmgr : '');
+    $('kill-btn').disabled = false;
+    $('restart-btn').disabled = true;
+  } else if (s.server.state === 'DOWN') {
+    setPanel(sp, $('server-state'), 'down', 'DEAD');
+    $('server-meta').textContent =
+      'killed — watchdog restarting…  ·  last pid=' + (s.server.pid || '?');
+    $('kill-btn').disabled = true;
+    $('restart-btn').disabled = false;
+  } else if (s.server.state === 'RESTARTING') {
+    setPanel(sp, $('server-state'), 'booting', 'RESTARTING…');
+    $('server-meta').textContent = 'watchdog is bringing the server back';
+    $('kill-btn').disabled = true;
+    $('restart-btn').disabled = true;
+  } else {
+    setPanel(sp, $('server-state'), 'booting', 'BOOTING…');
+    $('server-meta').textContent = 'waiting for QEMU boot';
+    $('kill-btn').disabled = true;
+    $('restart-btn').disabled = true;
+  }
+  // Client stays green: it survives the kill. Only the caption changes.
+  cp.className = 'panel up';
+  if (s.client.state === 'RECONNECTING') {
+    $('client-state').textContent = 'ALIVE — RECONNECTING…';
+  } else if (s.client.state === 'ALIVE') {
+    $('client-state').textContent = 'ALIVE — BEATING';
+  } else {
+    cp.className = 'panel booting';
+    $('client-state').textContent = 'BOOTING…';
+  }
+  $('client-meta').textContent =
+    'beats: ' + s.client.beats + '  ·  last seq=' + s.client.last_seq +
+    '  ·  last rtt=' + (s.client.last_rtt_ms === null ? '?' : s.client.last_rtt_ms + ' ms') +
+    '  ·  last beat ' + (s.client.last_beat_age_s === null ? '?' : s.client.last_beat_age_s + ' s') + ' ago';
+  const lk = s.last_kill;
+  const rn = $('reconnect-num');
+  $('diagnosis').textContent = s.diagnosis ||
+    'No kill yet — diagnosis appears after the first recovery.';
+  if (lk && lk.reconnect_ms !== null && lk.reconnect_ms !== undefined) {
+    rn.className = 'bignum';
+    rn.innerHTML = lk.reconnect_ms + '<small> ms</small>';
+    $('reconnect-meta').textContent =
+      'Kill #' + lk.kill_no + ' (this session)  ·  detected in ' +
+      (lk.detection_ms === null ? '?' : lk.detection_ms + ' ms') +
+      '  ·  delayed=' + lk.delayed + '  ·  lost=' + lk.lost +
+      '  ·  beats after recovery keep coming.';
+  } else if (lk) {
+    rn.className = 'bignum none';
+    rn.innerHTML = '&mdash;<small> ms</small>';
+    $('reconnect-meta').textContent =
+      'Kill #' + lk.kill_no + ' in progress — server is down, client is reconnecting…';
+  }
+  const bars = $('rtt-bars');
+  bars.innerHTML = '';
+  s.rtt_history.forEach(v => {
+    const d = document.createElement('div');
+    d.style.height = Math.max(4, Math.min(100, (v + 1) * 8)) + '%';
+    if (v > 10) d.className = 'slow';
+    d.title = v + ' ms';
+    bars.appendChild(d);
+  });
+  $('events').innerHTML = s.events.slice().reverse().map(e => {
+    const li = document.createElement('li');
+    li.textContent = e;
+    return li.outerHTML;
+  }).join('') || '<li>no events yet</li>';
+}
+refresh();
+setInterval(refresh, 500);
+</script>
+</body>
+</html>
