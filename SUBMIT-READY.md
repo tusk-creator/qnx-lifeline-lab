@@ -79,6 +79,6 @@ rules over measured timings, labelled honestly as such.
 - [x] Kategori: Developer Tooling & Host Tools
 - [x] Self-review 8/8/8/8
 - [x] Repo publik + lisensi terdeteksi (tusk-creator/qnx-lifeline-lab, Apache-2.0, verified 8 Des 10:09 WIB)
-- [ ] Deskripsi YouTube diperbarui ke URL GitHub baru
+- [x] Deskripsi YouTube diperbarui ke URL GitHub baru (verified 8 Des 10:45 WIB, link lama tidak ada lagi di halaman video)
 - [x] Preflight submit LULUS (8 Des 10:11 WIB)
 - [ ] Submit + verifikasi SUBMITTED di halaman Devpost
