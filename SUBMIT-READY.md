@@ -81,4 +81,4 @@ rules over measured timings, labelled honestly as such.
 - [x] Repo publik + lisensi terdeteksi (tusk-creator/qnx-lifeline-lab, Apache-2.0, verified 8 Des 10:09 WIB)
 - [x] Deskripsi YouTube diperbarui ke URL GitHub baru (verified 8 Des 10:45 WIB, link lama tidak ada lagi di halaman video)
 - [x] Preflight submit LULUS (8 Des 10:11 WIB)
-- [ ] Submit + verifikasi SUBMITTED di halaman Devpost
+- [x] Submit + verifikasi SUBMITTED di halaman Devpost (verified 8 Des 11:40 WIB, 5/5 langkah, Mad isi 3 jawaban terakhir sendiri di HP: Very likely / A lot / centang umur)
