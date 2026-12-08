@@ -113,5 +113,5 @@ File-nya di repo:
 - [x] Uji buta v2 dimenangkan entri baru: 7.50 vs 6.25 (`tests/blind-test-v2.md`, hakim independen, kandidat A=v2)
 - [x] Self-review putaran 3: 8/8/9/8, rata-rata 8.25 > 8.0 entry lama (Force_Last)
 - [x] Preflight build + submit v2 LULUS (lihat output di laporan)
-- [ ] Push v2 ke repo tusk-creator + verifikasi publik via API
-- [ ] Update proyek Devpost (tambah paragraf Evidence File ke Story + tautkan file repo) + verifikasi SUBMITTED ulang di halaman proyek
+- [x] Push v2 ke repo tusk-creator + verifikasi publik via API (commit e5119b5, 38 file, verified 8 Des 12:48 WIB: publik, Apache-2.0, HEAD e5119b5, semua file kunci 200)
+- [ ] Update proyek Devpost (tambah paragraf Evidence File ke Story + tautkan file repo) + verifikasi SUBMITTED ulang di halaman proyek — BUTUH BROWSER (teks update ada di atas, di "Teks update Devpost v2")
