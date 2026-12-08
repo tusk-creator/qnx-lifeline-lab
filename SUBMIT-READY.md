@@ -1,8 +1,7 @@
 # SUBMIT-READY — QNX Lifeline Lab (final check 7 Des 2026)
 
-Status: FINAL sebelum submit, menunggu repo publik. Verifikasi ulang
-7 Des 2026 sedang jalan (sesi fault-injection baru + dashboard test);
-angka 4 Des di bawah ini adalah bukti terakhir yang terverifikasi penuh.
+Status: FINAL, repo sudah publik dan terverifikasi 8 Des 2026 10:09 WIB.
+Siap submit ke Devpost begitu gerbang submit lulus.
 
 ## Yang sudah siap
 - Kode: commit lokal `5aa9e01` (78 file), QNX 8.0, dua primitif native
@@ -19,22 +18,19 @@ angka 4 Des di bawah ini adalah bukti terakhir yang terverifikasi penuh.
 - LICENSE Apache 2.0 di root repo (terdeteksi GitHub/GitLab di About).
 - Self-review putaran 2: 8/8/8/8 — lihat `RUBRIK_FINAL.md`.
 - PREFLIGHT.md: field submit sudah diisi jujur (SKOR_FINAL 8.0 =
-  rata-rata rubrik, lomba juri). Gerbang submit MASIH GAGAL karena
-  BLOCKER repo — itu yang benar, bukan untuk diakali.
+  rata-rata rubrik, lomba juri). BLOCKER repo RESOLVED 8 Des 10:09 WIB
+  (lihat di bawah).
 
-## Yang masih tertahan (satu-satunya)
-- REPO PUBLIK. GitHub tusk-digital-id suspended (5 Des). GitLab via
-  Google: email terverifikasi 6 Des 23:32 WIB, tapi verifikasi telepon
-  dinyatakan GitLab tidak tersedia dan minta kartu kredit. Keputusan Mad
-  ditunggu: coba lagi telepon nanti, ATAU verifikasi kartu kredit
-  (persetujuan eksplisit + data kartu Mad).
-- Begitu repo ada: push commit 5aa9e01 ke GitLab `qnx-lifeline-lab`
-  (publik), verifikasi halaman repo + lisensi terdeteksi, edit deskripsi
-  video YouTube (ganti link GitHub mati dengan URL GitLab), lalu isi
-  URL repo di bawah ini dan submit.
+## Repo — SUDAH PUBLIK (8 Des 2026 10:09 WIB)
+- Akun GitHub baru tusk-creator (email tuskdigital235@gmail.com).
+  Repo publik https://github.com/tusk-creator/qnx-lifeline-lab —
+  push commit c1222c6 berhasil, terverifikasi via API GitHub:
+  publik, lisensi Apache-2.0 terdeteksi, README + LICENSE 200.
+- Jalur GitLab tidak jadi dipakai.
+- Sisa sebelum submit: edit deskripsi video YouTube (ganti link GitHub
+  mati dengan URL repo baru), lalu submit ke Devpost.
 - Fitur lompatan Safety-Case Evidence File (dari ricek 6 Des):
-  DITAHAN gerbang — kode baru dilarang sebelum preflight build lulus,
-  dan build lulus hanya setelah blocker repo selesai.
+  DITAHAN — keputusan Mad: submit dulu atau bangun lompatan dulu.
 
 ## Teks submit Devpost (final, Inggris)
 
@@ -46,7 +42,7 @@ Category: Developer Tooling & Host Tools
 
 Bonuses: Best Codelab / Tutorial, Best Use of QNX-specific Technologies
 
-Repo URL: [ISI SETELAH REPO GITLAB ADA — https://gitlab.com/tusk-digital-id/qnx-lifeline-lab]
+Repo URL: https://github.com/tusk-creator/qnx-lifeline-lab
 
 Video URL: https://youtu.be/asb4-59Gxwg
 
