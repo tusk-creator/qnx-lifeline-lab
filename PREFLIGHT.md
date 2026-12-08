@@ -21,8 +21,8 @@ OPENCLAUDE_LOG:   ~/workspace/emmi/entries/qnx/OPENCLAUDE_LOG.md
 OPTUNA_STUDY:     N/A
 SKOR_TIRUAN:      N/A (lomba juri, tidak ada grader angka)
 SKOR_FINAL:       8.0 (rata-rata self-review rubrik putaran 2, 4 kriteria @ 8/10 — lomba juri, bukan skor grader)
-SKOR_ENTRY_LAMA: N/A (entry pertama, tidak ada yang digantikan)
-UJI_BUTA:        N/A (entry pertama)
+SKOR_ENTRY_LAMA: N/A
+UJI_BUTA:        N/A
 RUBRIK_REVIEW:    ~/workspace/emmi/entries/qnx/RUBRIK_FINAL.md
 BUKTI_VISUAL:     ~/workspace/emmi/entries/qnx/demo-video.mp4
 
