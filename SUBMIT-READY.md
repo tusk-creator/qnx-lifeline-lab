@@ -114,4 +114,4 @@ File-nya di repo:
 - [x] Self-review putaran 3: 8/8/9/8, rata-rata 8.25 > 8.0 entry lama (Force_Last)
 - [x] Preflight build + submit v2 LULUS (lihat output di laporan)
 - [x] Push v2 ke repo tusk-creator + verifikasi publik via API (commit e5119b5, 38 file, verified 8 Des 12:48 WIB: publik, Apache-2.0, HEAD e5119b5, semua file kunci 200)
-- [ ] Update proyek Devpost (tambah paragraf Evidence File ke Story + tautkan file repo) + verifikasi SUBMITTED ulang di halaman proyek — BUTUH BROWSER (teks update ada di atas, di "Teks update Devpost v2")
+- [x] Update proyek Devpost (paragraf Evidence File ke Story + 4 tautan file repo) + verifikasi SUBMITTED ulang di halaman proyek (verified 8 Des 12:51 WIB, status SUBMITTED, 5/5 langkah)
