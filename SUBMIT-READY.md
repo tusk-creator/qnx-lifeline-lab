@@ -78,7 +78,7 @@ rules over measured timings, labelled honestly as such.
 - [x] LICENSE Apache 2.0
 - [x] Kategori: Developer Tooling & Host Tools
 - [x] Self-review 8/8/8/8
-- [ ] Repo publik + lisensi terdeteksi (MENUNGGU MAD — keputusan GitLab)
-- [ ] Deskripsi YouTube diperbarui ke URL GitLab
-- [ ] Preflight submit LULUS (otomatis setelah blocker selesai)
-- [ ] Gas Mad, lalu submit + verifikasi SUBMITTED di halaman Devpost
+- [x] Repo publik + lisensi terdeteksi (tusk-creator/qnx-lifeline-lab, Apache-2.0, verified 8 Des 10:09 WIB)
+- [ ] Deskripsi YouTube diperbarui ke URL GitHub baru
+- [x] Preflight submit LULUS (8 Des 10:11 WIB)
+- [ ] Submit + verifikasi SUBMITTED di halaman Devpost
