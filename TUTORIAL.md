@@ -83,6 +83,24 @@ to it. A session only passes if **all five runs** meet the criteria
 recovery). The failing first session is kept in the same table — it is
 not hidden.
 
+## 6. File the evidence (5 minutes)
+
+```bash
+python3 main.py evidence --runs 5
+```
+
+This runs a fresh fault-injection session and writes the Safety-Case
+Evidence File pack to `evidence/<session>/`: one JSON artefact per
+kill (`kill-01.json` … `kill-05.json` — verdict, detection/reconnect
+ms, beats lost, SHA-256 of the raw log), `evidence.json` (session
+statistics: p50/p99/max), and a one-page `EVIDENCE.md` a safety
+reviewer can file. Verify it without trusting the author:
+`sha256sum tests/fault-injection-<session>.log` must equal the hash in
+`evidence.json`, and `python3 main.py evidence --from-log <log>`
+regenerates the pack byte-identically with no QEMU. The file is
+evidence *for* a safety case, not a certification — it says so on the
+page.
+
 ## What you just proved
 
 A dead server did not kill its client, a watchdog brought the server

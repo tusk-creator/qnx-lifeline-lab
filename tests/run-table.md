@@ -39,3 +39,15 @@ Build id (md5 src): `4ef5bc9`. Heartbeat 500 ms. Log mentah: `fault-injection-20
 | 4 | 4ef5bc9 | 500 | 501 | 70 | 103 | 0 | 0 | 5 | guest | OK |
 | 5 | 4ef5bc9 | 500 | 502 | 86 | 103 | 0 | 0 | 5 | guest | OK |
 
+## Sesi 08 Dec 2026 05:43 WIB — LOLOS
+
+Build id (md5 src): `4ef5bc9`. Heartbeat 500 ms. Log mentah: `fault-injection-20261208-0542.log`.
+
+| Run | Build | Heartbeat (ms) | Deteksi mati (ms) | Restart (ms) | Reconnect (ms) | Delayed | Hilang | Beat pasca-pulih | Jam | Hasil |
+|-----|-------|--------------|-------------------|--------------|----------------|---------|--------|------------------|-----|-------|
+| 1 | 4ef5bc9 | 500 | 503 | 146 | 204 | 0 | 0 | 5 | guest | OK |
+| 2 | 4ef5bc9 | 500 | 502 | 136 | 204 | 0 | 0 | 5 | guest | OK |
+| 3 | 4ef5bc9 | 500 | 502 | 85 | 103 | 0 | 0 | 5 | guest | OK |
+| 4 | 4ef5bc9 | 500 | 501 | 69 | 103 | 0 | 0 | 5 | guest | OK |
+| 5 | 4ef5bc9 | 500 | 501 | 47 | 103 | 0 | 0 | 5 | guest | OK |
+

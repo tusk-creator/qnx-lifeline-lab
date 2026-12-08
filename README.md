@@ -179,6 +179,14 @@ python3 main.py dashboard --port 8765
 
 # 4. Dashboard test (Playwright; needs the venv python — see below)
 ~/workspace/emmi/agents/self-improve/venv/bin/python tests/dashboard_test.py
+
+# 5. Safety-Case Evidence File — fresh session + pack (builds the
+#    image, boots QEMU, kills the server 5x, writes one JSON artefact
+#    per kill + session stats + one-page EVIDENCE.md)
+python3 main.py evidence --runs 5
+#    pack: evidence/<session>/  (EVIDENCE.md, evidence.json, kill-01..05.json)
+#    regenerate the pack from the raw log alone, no QEMU:
+python3 main.py evidence --from-log tests/fault-injection-20261208-0542.log
 ```
 
 Requirements: Linux host, QNX SDP 8.0 + `qcc`, QEMU 8.2.2
@@ -210,6 +218,39 @@ Playwright only for the screenshot test). No KVM needed (TCG).
   [`tests/run-table.md`](tests/run-table.md); the passing session is
   build `4ef5bc9`.
 
+### 5. The Safety-Case Evidence File — every kill ships as a filed artefact
+
+- **Claim:** each fault-injection kill produces its own evidence
+  artefact (verdict, detection/reconnect ms, beats lost, SHA-256 of
+  the raw log), plus session statistics (p50/p99/max over N kills)
+  and a one-page summary a safety reviewer can file.
+- **Proof:** [`evidence/20261208-0542/EVIDENCE.md`](evidence/20261208-0542/EVIDENCE.md)
+  (one-page summary) +
+  [`evidence/20261208-0542/evidence.json`](evidence/20261208-0542/evidence.json)
+  (session stats + log hash) +
+  [`evidence/20261208-0542/kill-01.json`](evidence/20261208-0542/kill-01.json)
+  … `kill-05.json` (one artefact per kill). Same pack for the two
+  earlier sessions:
+  [`evidence/20261207-1107/`](evidence/20261207-1107/),
+  [`evidence/20261204-1048/`](evidence/20261204-1048/).
+- **Fresh session, 08 Dec 2026 12:42 WIB: 5/5 kills passed** — build
+  `4ef5bc9` (same build as the two earlier sessions), detection p50
+  **502 ms** (max 503 ms), reconnect p50 **103 ms** (max 204 ms),
+  **0 beats lost**, champion kill 3 at **103 ms**. Raw log:
+  [`tests/fault-injection-20261208-0542.log`](tests/fault-injection-20261208-0542.log)
+  (SHA-256 in `evidence.json` — recompute it with `sha256sum`).
+- **Regenerate it yourself, no QEMU needed:**
+  `python3 main.py evidence --from-log tests/fault-injection-20261208-0542.log`
+  re-parses the raw log and produces a byte-identical pack (verified:
+  two regenerations diffed clean). A new live session + pack:
+  `python3 main.py evidence --runs 5`.
+- **Honest scope:** this is evidence *for* a safety case, not a
+  certification. It proves the lab behaved as measured in this
+  session; it does not certify the software for a car, a pump, or a
+  robot. Sample size is N=5 kills per session; nothing was
+  cherry-picked — every kill of the session is in the pack, pass or
+  fail, and a session passes only if every kill passes.
+
 ## AI disclosure
 
 Built with AI coding assistance (Muse) under human direction; all
@@ -236,3 +277,14 @@ Self-review round 2: all four official criteria ≥ 8/10
 pushed. Still to do, in order: push the public repo, upload the demo
 video to YouTube (PUBLIC), preflight submit gate — submit only after
 that gate passes and Mad says go.
+
+## Status v2 — Safety-Case Evidence File (08 Dec 2026)
+
+Entry SUBMITTED to Devpost 08 Dec 2026 11:40 WIB
+(`https://devpost.com/software/qnx-lifeline-lab`). Correction v2 adds
+the Safety-Case Evidence File (`host/evidence.py` + `evidence/` packs
+for three verified sessions, fresh session 08 Dec 12:42 WIB 5/5 with
+reconnect p50 103 ms, max 204 ms, 0 lost). Self-review round 3 in
+`SELF-REVIEW.md`; blind test in `tests/blind-test-v2.md`. Devpost
+project update (story + Evidence File link) pending after preflight
+submit passes for v2.

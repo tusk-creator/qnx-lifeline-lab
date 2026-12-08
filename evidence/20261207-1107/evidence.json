@@ -1,0 +1,49 @@
+{
+  "format": "qnx-lifeline-lab evidence session v1",
+  "session": "20261207-1107",
+  "generated": "08 Dec 2026 05:44 WIB",
+  "generator": "host/evidence.py (stdlib only)",
+  "source": "live",
+  "generated_by": "replay",
+  "build_id": "4ef5bc9",
+  "qnx": "QNX SDP 8.0, QEMU 8.2.2 x86_64 (TCG, -cpu max)",
+  "criteria": {
+    "detection_ms_max": 1000,
+    "reconnect_ms_max": 2000,
+    "lost_max": 0,
+    "beats_after_recovery_min": 5
+  },
+  "kills": 5,
+  "verdict": "PASS",
+  "stats_ms": {
+    "detection": {
+      "n": 5,
+      "min": 501,
+      "p50": 501,
+      "p99": 502,
+      "max": 502,
+      "mean": 501.4
+    },
+    "reconnect": {
+      "n": 5,
+      "min": 102,
+      "p50": 103,
+      "p99": 103,
+      "max": 103,
+      "mean": 102.6
+    }
+  },
+  "lost_total": 0,
+  "champion_reconnect_ms": 102,
+  "champion_kill": 1,
+  "raw_log": "tests/fault-injection-20261207-1107.log",
+  "raw_log_sha256": "5ea89cc97980b4016f0af4de390a60b188363bdbc91609082529519ea5d47236",
+  "scope": "Evidence FOR a safety case, NOT a certification. Proves the lab behaved as measured in this session; does not certify the software for use in a car, an infusion pump, or a robot.",
+  "kill_artefacts": [
+    "kill-01.json",
+    "kill-02.json",
+    "kill-03.json",
+    "kill-04.json",
+    "kill-05.json"
+  ]
+}

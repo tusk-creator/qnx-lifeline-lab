@@ -67,6 +67,40 @@ Still required before any submit (not this session): public repo +
 detected open-source license, YouTube PUBLIC upload of demo-video.mp4,
 preflight submit gate, and Mad's go.
 
+## Round 3 — 08 Dec 2026 ~12:50 WIB (koreksi v2: Safety-Case Evidence File)
+
+What changed since round 2: `host/evidence.py` (stdlib only) + command
+`python3 main.py evidence` generate a Safety-Case Evidence File pack
+per fault-injection session — one JSON artefact per kill (verdict,
+detection/reconnect ms, beats lost, SHA-256 of the raw log), session
+statistics (p50/p99/max), one-page `EVIDENCE.md`. Fresh session
+08 Dec 2026 12:42 WIB: 5/5 passed, build id unchanged (`4ef5bc9`),
+detection p50 502 ms / max 503 ms, reconnect p50 103 ms / max 204 ms,
+0 lost, champion kill 3 at 103 ms. Replay of the 4 Dec and 7 Dec raw
+logs reproduces `tests/run-table.md` exactly; regeneration is
+byte-identical (verified by diff). README §5 + TUTORIAL.md step 6
+document it. QNX binaries unchanged; video unchanged.
+
+Cross-check: independent blind test (`tests/blind-test-v2.md`) scored
+v2 (candidate A) 7.50 vs v1 (candidate B) 6.25 — v2 wins on all four
+criteria. The blind judge scored Innovation lower (6) than this
+review, explicitly for the missing AI/ML element; that caution is
+kept below (Innovation stays 8, not 9). The blind judge also scored
+Design 8, agreeing with the ceiling noted in round 2 (stepped video,
+untested mobile layout), so Design stays 8.
+
+| Criterion (official) | Score | Why |
+|---|---|---|
+| Technological Implementation | 8/10 | Unchanged from round 2: real QNX 8.0, two native primitives, 5/5 fault injection in a third fresh session. The Evidence File is host-side tooling; it does not deepen QNX usage, and the C stays deliberately minimal with the iov path unused. |
+| Design | 8/10 | Unchanged: the pack makes the product more complete (a fileable deliverable, not just a demo), but the round-2 ceilings are still there — video stepped ~2 fps, mobile layout untested. The blind judge independently scored Design 8. |
+| Potential Impact | 9/10 | Up from 8: the safety reviewer now receives a fileable artefact (EVIDENCE.md + kill JSONs + log hash) instead of only a story about evidence — the core user story from AGENT-BRAIN ("the proof they show a safety reviewer") is now literally a file they can hand over. Still a proof/teaching lab, not a production component — hence 9, not 10. |
+| Innovation & AI Creativity | 8/10 | Unchanged from round 2: the per-kill hash-chained, byte-identically reproducible evidence pack is a new mechanism in this field (no rival files per-kill evidence), but it is still threshold rules with no AI/ML element, and the criterion's name invites one — hence 8, not 9. |
+
+**Round 3 verdict: v2 beats v1 on self-review — average 8.25 vs 8.0 —
+and wins the blind test (7.50 vs 6.25). Force_Last satisfied:
+SKOR_FINAL 8.25 > SKOR_ENTRY_LAMA 8.0, UJI_BUTA won by the new entry.
+V2 may replace the submitted v1 entry.**
+
 ## Tidiness checklist (AGENT-BRAIN Fase 5)
 - [x] Spacing/alignment consistent (dashboard + cards, checked visually)
 - [x] No clipped text in dashboard screenshots or video thumbnails

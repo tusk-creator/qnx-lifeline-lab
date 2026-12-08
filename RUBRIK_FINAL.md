@@ -35,3 +35,41 @@ nyata (QNX Pulse Studio dkk.), posisi realistis kami adalah 3 sampai 5 di
 kategori Developer Tooling & Host Tools tanpa lompatan tambahan. Lompatan
 yang direncanakan — Safety-Case Evidence File — TERTAHAN gerbang sampai
 blocker repo selesai (lihat PREFLIGHT.md).
+
+## Putaran 3 — koreksi v2 (08 Dec 2026)
+
+Yang berubah sejak putaran 2: Safety-Case Evidence File
+(`host/evidence.py` + perintah `python3 main.py evidence`). Sesi segar
+08 Dec 2026 12:42 WIB: 5 dari 5 lolos, build id sama, deteksi p50 502 ms
+(maks 503 ms), reconnect p50 103 ms (maks 204 ms), hilang 0, champion
+kill 3 pada 103 ms. Replay log 4 Des dan 7 Des mereproduksi run-table
+persis; regenerasi pack identik byte demi byte. Binari QNX tidak berubah;
+video tidak berubah.
+
+Kalibrasi silang: uji buta independen (`tests/blind-test-v2.md`)
+memenangkan v2 dengan rata-rata 7.50 lawan 6.25 untuk v1. Hakim buta
+menilai Innovation lebih rendah (6) karena tidak ada unsur AI/ML;
+kehati-hatian itu dipertahankan di bawah (Innovation tetap 8, bukan 9).
+Hakim buta juga menilai Design 8, sejalan dengan batas yang dicatat di
+putaran 2 (video stepped, layout mobile belum dites), jadi Design tetap 8.
+
+Alasan per kriteria: Implementation tetap 8 dari 10 — sisi QNX tidak
+berubah, Evidence File adalah tooling host, C tetap minimal, jalur iov
+tidak terpakai, tanpa networking guest. Design tetap 8 dari 10 — pack
+membuat produk lebih lengkap (deliverable yang bisa difile-kan, bukan
+sekadar demo), tapi batas putaran 2 masih ada. Potential Impact naik ke
+9 dari 10 — safety reviewer kini menerima artefak yang bisa difile-kan
+(EVIDENCE.md + kill JSON + hash log), bukan sekadar cerita tentang bukti;
+tetap lab bukti/pengajaran, bukan komponen produksi, jadi 9 bukan 10.
+Innovation tetap 8 dari 10 — pack bukti per-kill dengan hash chain dan
+regenerasi identik adalah mekanisme baru di lapangan ini (tidak ada rival
+yang memfile-kan bukti per-kill), tapi tetap aturan threshold tanpa unsur
+AI/ML, jadi 8 bukan 9.
+
+Technological Implementation: 8/10
+Design: 8/10
+Potential Impact: 9/10
+Innovation & AI Creativity: 8/10
+
+Verdict v2: semua kriteria 8 atau lebih — lolos gerbang self-review.
+Rata-rata v2: 8.25 dari 10 (naik dari 8.0 putaran 2).

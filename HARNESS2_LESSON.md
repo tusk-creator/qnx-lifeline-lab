@@ -81,3 +81,27 @@ bukti di disk.
   dibiarkan tanpa jejak.
 - Bukti: `PREFLIGHT.md` (bagian BLOCKER), `SETUP-LOG.md` §16,
   `PUSH-INSTRUCTIONS.md`, commit lokal `5aa9e01`.
+
+## 9. Lompatan v2: bukti yang bisa difile-kan mengalahkan angka yang lebih bagus (8 Des 2026)
+- Propose: ricek totalitas 6 Des menempatkan entry di posisi realistis 3–5;
+  kelima benchmark berhenti di log mentah / metrik tanpa interpretasi /
+  klaim belum terukur — tidak satu pun memfile-kan bukti per-kill untuk
+  reviewer safety. Lompatan yang dirumuskan: Safety-Case Evidence File.
+- Probe: sesi fault-injection segar 8 Des 12:42 WIB, 5/5 lolos dengan
+  kriteria yang sama dan tidak diubah (deteksi p50 502 ms, reconnect p50
+  103 ms, hilang 0). Parser replay diuji terhadap dua sesi lama dan
+  mereproduksi run-table persis; regenerasi pack identik byte demi byte.
+- Compose: `host/evidence.py` + pack `evidence/<sesi>/` (kill JSON +
+  evidence.json + EVIDENCE.md satu halaman), dilabeli jujur
+  "evidence-for-safety-case, bukan sertifikasi". Uji buta independen
+  memenangkan v2 7.50 vs 6.25; self-review putaran 3: 8.25 vs 8.0.
+- Pelajaran: ketika angka inti sudah mentok (reconnect 102–103 ms tiga
+  sesi beruntun), lompatan bukan angka yang lebih kecil — melainkan
+  artefak yang membuat angka itu bisa diverifikasi dan difile-kan orang
+  lain. Dan ketika kuota model habis (Gemini 429, reset ~15:00 WIB),
+  verifikasi deterministik (unit test + replay + diff) menggantikan
+  review model — dicatat jujur di `OPENCLAUDE_LOG.md`, bukan diklaim
+  sebagai review model.
+- Bukti: `host/evidence.py`, `tests/evidence_unit_test.py` (31 cek),
+  `evidence/20261208-0542/`, `tests/blind-test-v2.md`,
+  `SELF-REVIEW.md` putaran 3, `RUBRIK_FINAL.md` putaran 3.

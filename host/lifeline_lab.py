@@ -432,18 +432,74 @@ def write_run_table(results, fingerprint, raw_log, session_ok):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "test", "dashboard"])
+    ap.add_argument("cmd", choices=["build", "test", "dashboard",
+                                    "evidence"])
     ap.add_argument("--runs", type=int, default=5)
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--rebuild", action="store_true",
                     help="rebuild the QEMU image before starting the "
                          "dashboard (default: boot the existing image)")
+    ap.add_argument("--from-log", default=None, metavar="LOG",
+                    help="evidence only: regenerate the pack by re-parsing "
+                         "an existing raw fault-injection log (no QEMU)")
     args = ap.parse_args()
 
     if args.cmd == "dashboard":
         import dashboard
         return dashboard.run_dashboard(port=args.port,
                                        rebuild=args.rebuild)
+
+    if args.cmd == "evidence":
+        import evidence as evidence_mod
+        if args.from_log:
+            # Replay: no build, no QEMU — re-parse the raw log.
+            log_path = (args.from_log if os.path.isabs(args.from_log)
+                        else os.path.join(ENTRY, args.from_log))
+            if not os.path.exists(log_path):
+                print("[evidence] FAIL: log not found: %s" % log_path)
+                return 1
+            base = os.path.basename(log_path)
+            m = re.search(r"fault-injection-(\d{8}-\d{4})\.log", base)
+            session_id = m.group(1) if m else datetime.now().strftime(
+                "%Y%m%d-%H%M")
+            results = evidence_mod.parse_log(log_path)
+            if not results:
+                print("[evidence] FAIL: no RECONNECTED kills found in %s"
+                      % log_path)
+                return 1
+            pack, verdict = evidence_mod.build_pack(
+                session_id, src_fingerprint(), results, log_path, ENTRY,
+                source="live", generated_by="replay")
+            print("[evidence] pack: %s (verdict %s, %d kills)"
+                  % (pack, verdict, len(results)))
+            return 0 if verdict == "PASS" else 1
+        # Live: same build + image + fault-injection run as `test`,
+        # then build the evidence pack from the measured results.
+        if not build():
+            return 1
+        if not image():
+            return 1
+        os.makedirs(TESTS, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d-%H%M")
+        raw_log = os.path.join(TESTS, "fault-injection-%s.log" % stamp)
+        fp = src_fingerprint()
+        print("[test] %d run fault-injection, build id %s"
+              % (args.runs, fp))
+        session_ok, results = run_fault_injection(args.runs, raw_log)
+        table = write_run_table(results, fp, raw_log, session_ok)
+        print("[test] run table: %s" % table)
+        print("[test] raw log: %s" % raw_log)
+        pack, verdict = evidence_mod.build_pack(
+            stamp, fp, results, raw_log, ENTRY, source="live")
+        print("[evidence] pack: %s (verdict %s)" % (pack, verdict))
+        if session_ok and results and all(r.get("ok") for r in results):
+            best = min(results, key=lambda r: r["reconnect_ms"])
+            print("[test] ✅ LOLOS semua %d run. Champion (reconnect "
+                  "tercepat): run %d, %d ms."
+                  % (len(results), best["run"], best["reconnect_ms"]))
+            return 0
+        print("[test] ❌ GAGAL — lihat tabel run di atas.")
+        return 1
 
     if not build():
         return 1

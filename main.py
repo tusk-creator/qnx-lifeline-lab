@@ -9,6 +9,13 @@ Usage:
                                    # live dashboard against real QEMU:
                                    # boot, show server/client live, KILL
                                    # SERVER button, reconnect ms on screen
+  python3 main.py evidence [--runs N] [--from-log LOG]
+                                   # fault-injection session + Safety-Case
+                                   # Evidence File pack (evidence/<session>/):
+                                   # per-kill JSON artefacts, evidence.json,
+                                   # one-page EVIDENCE.md. --from-log
+                                   # regenerates the pack from an existing
+                                   # raw log without booting QEMU.
 
 The real work lives in host/lifeline_lab.py (core) and host/dashboard.py
 (live dashboard). See REPO-MAP.md for the one-page map of this entry,

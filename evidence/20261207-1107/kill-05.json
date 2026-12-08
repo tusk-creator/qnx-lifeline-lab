@@ -1,0 +1,22 @@
+{
+  "format": "qnx-lifeline-lab evidence kill artefact v1",
+  "session": "20261207-1107",
+  "kill": 5,
+  "build_id": "4ef5bc9",
+  "verdict": "PASS",
+  "detection_ms": 502,
+  "restart_ms": 86,
+  "reconnect_ms": 103,
+  "delayed": 0,
+  "lost": 0,
+  "beats_after_recovery": 5,
+  "timing_clock": "guest",
+  "criteria": {
+    "detection_ms_max": 1000,
+    "reconnect_ms_max": 2000,
+    "lost_max": 0,
+    "beats_after_recovery_min": 5
+  },
+  "raw_log": "tests/fault-injection-20261207-1107.log",
+  "raw_log_sha256": "5ea89cc97980b4016f0af4de390a60b188363bdbc91609082529519ea5d47236"
+}
