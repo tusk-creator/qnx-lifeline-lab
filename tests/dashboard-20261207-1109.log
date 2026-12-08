@@ -1,0 +1,2 @@
+qemu-system-x86_64: -drive file=/home/hatch/qnxvm/output/disk-qemu.vmdk,if=ide: Failed to get "write" lock
+Is another process using the image [/home/hatch/qnxvm/output/disk-qemu.vmdk]?

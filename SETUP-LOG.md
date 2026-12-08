@@ -494,3 +494,94 @@ adalah gate kredensial/file (langkah manusia), bukan boot QEMU. Hitung mundur
   upload demo-video.mp4 ke YouTube PUBLIC → preflight submit gate →
   submit HANYA setelah gate lulus + Mad bilang gas. Deadline QNX:
   16 Des 2026 02:00 WIB.
+
+## 16. Sesi push 5 Des 2026 ~01:20 WIB — COMMIT LOKAL BERES, PUSH TERBLOKIR AKUN GITHUB
+
+- **Persiapan push terverifikasi ulang:** `git add -A --dry-run` = **78
+  file** (77 dari sesi sebelumnya + PUSH-INSTRUCTIONS.md sendiri);
+  pengecualian `.gitignore` bertahan (downloads/, build/,
+  video/frames/, install-baseline.log, __pycache__, *.pyc — tidak satu
+  pun muncul di daftar add). Scan secret ulang bersih: tidak ada pola
+  token GitHub (`ghp_`, `github_pat_`), private key, atau password
+  akun di folder entry.
+- **Commit lokal BERHASIL:** `5aa9e01` — "QNX Lifeline Lab: live
+  microkernel-isolation lab for QNX 8.0 (Devpost QNX Global Hackathon)",
+  78 files, 8.347 baris. TIDAK ADA remote yang dikonfigurasi, TIDAK
+  ADA yang meninggalkan mesin ini.
+- **BLOCKER — akun GitHub tusk-digital-id tidak bisa dipakai:**
+  - `gh auth status` → token di `~/.config/gh/hosts.yml` INVALID.
+  - `gh repo create tusk-digital-id/qnx-lifeline-lab --public` →
+    `HTTP 403: Sorry. Your account was suspended
+    (https://api.github.com/users/tusk-digital-id)`.
+  - Verifikasi independen tanpa login: `GET
+    https://api.github.com/users/tusk-digital-id` → **404 Not Found**;
+    `https://github.com/tusk-digital-id` → **404**;
+    `https://github.com/tusk-digital-id/sela-private-notes` (repo Sela
+    yang terverifikasi ada 28 Nov 2026) → **404**; pencarian web tidak
+    menemukan repo itu lagi.
+  - SSH ke github.com juga gagal (connection reset via proxy) —
+    jalur SSH bukan alternatif.
+  - Kesimpulan: akun GitHub tusk-digital-id tampaknya **suspended**
+    (GitHub menyembunyikan profil/repo akun suspended sebagai 404
+    untuk pengunjung tanpa login). Repo Sela yang sudah pernah
+    di-submit Devpost ikut tidak terlihat — ini perlu dicek Mad,
+    karena menyangkut juga entri HybridAI yang sudah SUBMITTED.
+- **Yang dibutuhkan dari Mad (keputusan, bukan teknis):** periksa
+  status akun tusk-digital-id di GitHub (login, email dari GitHub,
+  ajukan banding/pemulihan) ATAU putuskan memakai akun GitHub lain
+  untuk repo qnx-lifeline-lab. Push tidak bisa jalan sampai salah satu
+  itu beres — agen tidak bisa membuat akun atau memulihkan akun
+  suspended. Setelah repo kosong dibuat dan akses pulih, push tinggal
+  satu perintah dari commit 5aa9e01 yang sudah siap.
+- **Tidak dilakukan sesi ini:** tidak ada login ke akun apa pun, tidak
+  ada password/key yang ditulis di file/chat/memory, tidak ada push ke
+  GitHub, tidak ada upload YouTube, tidak ada submit ke Devpost, tidak
+  ada perubahan isi entry, tidak ada perubahan pada entry SUBMITTED
+  lain atau cron.
+
+## §17 — Final check sebelum submit (7 Des 2026, perintah Mad "Buat final sebelum submit")
+- Paket final: `SUBMIT-READY.md` ditulis (teks Devpost final, tinggal isi
+  URL repo GitLab); field submit PREFLIGHT.md diisi jujur —
+  `OPENCLAUDE_LOG.md` (baru, catatan tes cc 6 Des: belum login),
+  `RUBRIK_FINAL.md` (baru, 4 kriteria 8/10 format "Nama: N/10" supaya
+  lolos parser gerbang — format tabel gagal karena awk gerbang),
+  SKOR_FINAL 8.0 (rata-rata rubrik, lomba juri); dicek manual satu-satu,
+  semua ada di disk. Gerbang submit tetap GAGAL di BLOCKER repo (benar).
+- Halaman resmi dicek ulang 7 Des 11:06 WIB: masih buka, deadline tetap
+  16 Des 02:00 WIB, syarat tidak berubah (repo GitHub/GitLab/Bitbucket +
+  lisensi terdeteksi, video <3 menit PUBLIC, 1 kategori).
+- Video dicek ulang: 135,4 detik, 1920x1080, H.264+AAC, 4.325.083 byte —
+  cocok dengan catatan 4 Des.
+- Verifikasi ulang fault-injection 7 Des 11:08 WIB: **5/5 LOLOS**, build id
+  sama `4ef5bc9` (kode tidak berubah), champion baru run 1 reconnect
+  102 ms, deteksi ~501 ms, hilang 0, 5 beat pasca-pulih. Log:
+  `tests/fault-injection-20261207-1107.log`, tabel ditambah sesi baru
+  (sesi 4 Des tidak dihapus).
+- Tes dashboard ulang 7 Des: percobaan 1 (11:09) GAGAL start karena
+  Python sistem tidak punya modul playwright — dijalankan ulang dengan
+  Python venv gudang (playwright 1.58.0). Percobaan 2 (11:12) TIMEOUT
+  server ALIVE: penyebabnya proses QEMU sisa dari sesi verify (pid
+  10960) masih mengunci disk-qemu.vmdk — proses sisa dimatikan, lalu
+  tes dijalankan ulang. Percobaan 3 (11:13) **11/12 lolos**, 1 gagal:
+  live reconnect 2119 ms (lewat 119 ms dari batas 2000 ms). Percobaan 4
+  (11:15) **12/12 LOLOS** — live reconnect 1989 ms, deteksi 504 ms,
+  hilang 0. Kesimpulan jujur: reconnect live dashboard MEPET batas
+  (2119 lalu 1989) — jalur dashboard memang dekat 2000 ms karena
+  watchdog sengaja menahan ~1 detik + deteksi ~500 ms; angka
+  fault-injection (102 ms) jauh lebih cepat karena tanpa watchdog.
+  Batas 2000 ms TIDAK diubah setelah gagal (aturan kriteria lolos).
+  Log: `tests/dashboard-20261207-1112.log` (gagal) dan
+  `tests/dashboard-20261207-1113.log` (lolos), `tests/dashboard-test.log`.
+- GitHub dicek ulang 7 Des 11:11 WIB: profil + repo Sela masih 404 —
+  tetap suspended.
+- GitLab dicek ulang 7 Des 11:11–11:12 WIB (browser): sesi GitLab di
+  profil browser sudah keluar; masuk via Google minta kata sandi
+  ahmaddmardadi24@gmail.com — tidak ada kata sandi yang diketik.
+  Mad diminta ambil alih browser dan ketik sendiri. Status verifikasi
+  telepon (tersedia lagi / masih minta kartu kredit) BELUM terverifikasi.
+- Fitur Safety-Case Evidence File tetap DITAHAN gerbang (kode baru
+  dilarang sebelum preflight build lulus).
+- Sisa sebelum submit: (1) Mad masuk GitLab + putuskan telepon/kartu
+  kredit, (2) buat proyek + push commit 5aa9e01, (3) edit deskripsi
+  video YouTube ke URL GitLab, (4) preflight submit lulus, (5) gas Mad,
+  submit + verifikasi SUBMITTED.

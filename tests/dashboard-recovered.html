@@ -80,22 +80,22 @@
     <div class="panel up" id="server-panel">
       <div class="label">Server &mdash; resource manager /dev/lifeline</div>
       <div class="state" id="server-state">ALIVE</div>
-      <div class="meta" id="server-meta">pid=335874  ·  server beats served: 0</div>
+      <div class="meta" id="server-meta">pid=315414  ·  server beats served: 0</div>
     </div>
     <div class="panel up" id="client-panel">
       <div class="label">Client &mdash; heartbeat via message passing</div>
       <div class="state" id="client-state">ALIVE — BEATING</div>
-      <div class="meta" id="client-meta">beats: 7  ·  last seq=7  ·  last rtt=0 ms  ·  last beat 0.4 s ago</div>
+      <div class="meta" id="client-meta">beats: 6  ·  last seq=6  ·  last rtt=0 ms  ·  last beat 0.1 s ago</div>
     </div>
   </div>
 
   <div class="bigrow">
     <div class="card">
       <div class="label">Last reconnect &mdash; this session</div>
-      <div class="bignum " id="reconnect-num">1413<small> ms</small></div>
-      <div class="meta" id="reconnect-meta">Kill #1 (this session)  ·  detected in 502 ms  ·  delayed=1  ·  lost=0  ·  beats after recovery keep coming.</div>
-      <div class="meta diag" id="diagnosis">RECOVERED, SLOWER THAN USUAL — 1413 ms, above the usual live envelope (~1.1–1.3 s) but inside the 2000 ms criterion; likely host load under TCG.</div>
-      <div class="bars" id="rtt-bars"><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:16%" title="1 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:8%" title="0 ms"></div></div>
+      <div class="bignum " id="reconnect-num">1989<small> ms</small></div>
+      <div class="meta" id="reconnect-meta">Kill #1 (this session)  ·  detected in 504 ms  ·  delayed=1  ·  lost=0  ·  beats after recovery keep coming.</div>
+      <div class="meta diag" id="diagnosis">RECOVERED, SLOWER THAN USUAL — 1989 ms, above the usual live envelope (~1.1–1.3 s) but inside the 2000 ms criterion; likely host load under TCG.</div>
+      <div class="bars" id="rtt-bars"><div class="" style="height:16%" title="1 ms"></div><div class="" style="height:16%" title="1 ms"></div><div class="" style="height:32%" title="3 ms"></div><div class="" style="height:8%" title="0 ms"></div><div class="" style="height:16%" title="1 ms"></div><div class="" style="height:8%" title="0 ms"></div></div>
       <div class="meta" id="rtt-meta">Heartbeat round-trip (ms), last 40 beats.</div>
     </div>
     <div class="card champion">
@@ -115,7 +115,7 @@
 
   <div class="card timeline">
     <div class="label">Event timeline</div>
-    <ul id="events"><li>11:12:34  Client reconnected in 1413 ms (delayed=1 lost=0)</li><li>11:12:34  Server READY again (pid=335874)</li><li>11:12:34  Watchdog: restarting server</li><li>11:12:33  Client detected server death (last_seq=4)</li><li>11:12:33  KILL SERVER (pid=282642) — kill #1</li><li>11:12:31  Client READY</li><li>11:12:31  Server READY again (pid=282642)</li><li>11:11:47  Dashboard starting — booting QEMU</li></ul>
+    <ul id="events"><li>11:15:01  Client reconnected in 1989 ms (delayed=1 lost=0)</li><li>11:15:01  Server READY again (pid=315414)</li><li>11:15:00  Watchdog: restarting server</li><li>11:14:59  Client detected server death (last_seq=4)</li><li>11:14:59  KILL SERVER (pid=282642) — kill #1</li><li>11:14:57  Client READY</li><li>11:14:57  Server READY again (pid=282642)</li><li>11:13:43  Dashboard starting — booting QEMU</li></ul>
   </div>
 
   <p class="foot">QNX Software Development Platform 8.0 (SDP 8.0) &middot;

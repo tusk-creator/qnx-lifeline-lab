@@ -1,20 +1,20 @@
-[11:11:47] dashboard HTTP up on port 8765
-[11:11:47] PASS dashboard serves /api/state 
-[11:12:00] waiting for boot (up to 150 s)...
-[11:12:31] PASS server ALIVE + client BEATING (live QEMU) server pid=282642 client beats=2 resmgr=None
-[11:12:33] screenshot: dashboard-before-kill.png (+ dashboard-before-kill.html)
-[11:12:33] PASS before-kill page shows ALIVE panels 
-[11:12:33] POST /api/kill
-[11:12:33] PASS server DOWN right after kill (live state) kill #1
-[11:12:34] screenshot: dashboard-kill-red.png (+ dashboard-kill-red.html)
-[11:12:34] PASS kill-red page: server panel RED (DEAD) 
-[11:12:34] PASS kill-red page: client panel STAYS GREEN client still ALIVE while server is DEAD
-[11:12:34] PASS kill-red page: reconnect shows in-progress, not a stale number 
-[11:12:35] PASS live reconnect <= 2000 ms kill #1 reconnect=1413 ms detection=502 ms
-[11:12:35] PASS 0 beats lost on live kill lost=0 delayed=1
-[11:12:36] PASS server ALIVE again after recovery pid=335874
-[11:12:36] PASS client beats keep coming after recovery beats=7 (was 2)
-[11:12:36] screenshot: dashboard-recovered.png (+ dashboard-recovered.html)
-[11:12:36] PASS recovered page shows live reconnect ms 
-[11:12:42] dashboard process exit code: 0
+[11:13:44] dashboard HTTP up on port 8765
+[11:13:44] PASS dashboard serves /api/state 
+[11:14:10] waiting for boot (up to 150 s)...
+[11:14:57] PASS server ALIVE + client BEATING (live QEMU) server pid=282642 client beats=1 resmgr=None
+[11:14:59] screenshot: dashboard-before-kill.png (+ dashboard-before-kill.html)
+[11:14:59] PASS before-kill page shows ALIVE panels 
+[11:14:59] POST /api/kill
+[11:14:59] PASS server DOWN right after kill (live state) kill #1
+[11:15:00] screenshot: dashboard-kill-red.png (+ dashboard-kill-red.html)
+[11:15:00] PASS kill-red page: server panel RED (DEAD) 
+[11:15:00] PASS kill-red page: client panel STAYS GREEN client still ALIVE while server is DEAD
+[11:15:00] PASS kill-red page: reconnect shows in-progress, not a stale number 
+[11:15:01] PASS live reconnect <= 2000 ms kill #1 reconnect=1989 ms detection=504 ms
+[11:15:01] PASS 0 beats lost on live kill lost=0 delayed=1
+[11:15:02] PASS server ALIVE again after recovery pid=315414
+[11:15:02] PASS client beats keep coming after recovery beats=6 (was 1)
+[11:15:03] screenshot: dashboard-recovered.png (+ dashboard-recovered.html)
+[11:15:03] PASS recovered page shows live reconnect ms 
+[11:15:11] dashboard process exit code: 0
 RESULT: 12 passed, 0 failed: []
